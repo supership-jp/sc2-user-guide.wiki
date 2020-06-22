@@ -67,8 +67,8 @@ curl "https://example.com"
         "discount_rate": "NaN",
         "point_value": null,
         "is_available": true,
-        "main_image_link": "http://image-origin-st.wowma.jp/2183568/nekohakotatude.jpg",
-        "additional_image_link": "https://ic4-a.wowma.net/mi/gr/130/image-origin-st.wowma.jp/2183568/nekohakotatude.jpg",
+        "main_image_link": "http://example.com/1.jpg",
+        "additional_image_link": "https://example.com/1.jpg",
         "free_shipping": false,
         "shop_name": "広告わくわく105",
         "shop_id": "2183568"
@@ -88,7 +88,7 @@ curl "https://example.com"
               "seq": 0
             }
           ],
-          "link": "https://dev.shopping.wowma.jp/item/11873574?spe_id=ssreco11873574"
+          "link": "https://example.com/item/1"
         },
         "viewables": [
           {
@@ -165,8 +165,7 @@ curl "https://example.com"
         "discount_rate": "NaN",
         "point_value": null,
         "is_available": true,
-        "main_image_link": "http://image-origin-st.wowma.jp/2183568/nekohakotatude.jpg",
-        "additional_image_link": "https://ic4-a.wowma.net/mi/gr/130/image-origin-st.wowma.jp/2183568/nekohakotatude.jpg",
+        "main_image_link": "http://example.com/1.jpg",
         "free_shipping": false,
         "shop_name": "広告わくわく105",
         "shop_id": "2183568"
@@ -186,7 +185,7 @@ curl "https://example.com"
               "seq": 0
             }
           ],
-          "link": "https://dev.shopping.wowma.jp/item/11873574?spe_id=ssreco11873574"
+          "link": "https://example.com/item/1"
         },
         "viewables": [
           {
@@ -254,8 +253,8 @@ curl "https://example.com"
         "discount_rate": "NaN",
         "point_value": null,
         "is_available": true,
-        "main_image_link": "http://image-origin-st.wowma.jp/2183568/nekohakotatude.jpg",
-        "additional_image_link": "https://ic4-a.wowma.net/mi/gr/130/image-origin-st.wowma.jp/2183568/nekohakotatude.jpg",
+        "main_image_link": "http://example.com/1.jpg",
+        "additional_image_link": "https://example.com/1.jpg",
         "free_shipping": false,
         "shop_name": "広告わくわく105",
         "shop_id": "2183568"
@@ -275,7 +274,7 @@ curl "https://example.com"
               "seq": 0
             }
           ],
-          "link": "https://dev.shopping.wowma.jp/item/11873574?spe_id=ssreco11873574"
+          "link": "https://example.com/item/1"
         },
         "viewables": [
           {
@@ -344,7 +343,7 @@ curl "https://example.com"
               "seq": 0
             }
           ],
-          "link": "https://dev.shopping.wowma.jp/item/11873574?spe_id=ssreco11873574"
+          "link": "https://example.com/item/1"
         },
         "viewables": [
           {
