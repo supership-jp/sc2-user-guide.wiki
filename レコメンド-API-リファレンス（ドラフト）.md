@@ -157,7 +157,7 @@ curl "https://example.com"
       "product": {
         "id": "11873574",
         "product_id": "11873574",
-        "title": "広告確認用Tシャツ",
+        "title": "サンプル名称1",
         "description": null,
         "on_sale": false,
         "price": "0",
@@ -167,7 +167,7 @@ curl "https://example.com"
         "is_available": true,
         "main_image_link": "http://example.com/1.jpg",
         "free_shipping": false,
-        "shop_name": "広告わくわく105",
+        "shop_name": "サンプル名称1",
         "shop_id": "2183568"
       },
       "tracking": {
@@ -245,7 +245,7 @@ curl "https://example.com"
       "product": {
         "id": "11873574",
         "product_id": "11873574",
-        "title": "広告確認用Tシャツ",
+        "title": "サンプル名称1",
         "description": null,
         "on_sale": false,
         "price": "0",
@@ -256,7 +256,7 @@ curl "https://example.com"
         "main_image_link": "http://example.com/1.jpg",
         "additional_image_link": "https://example.com/1.jpg",
         "free_shipping": false,
-        "shop_name": "広告わくわく105",
+        "shop_name": "サンプル名称1",
         "shop_id": "2183568"
       },
       "tracking": {
