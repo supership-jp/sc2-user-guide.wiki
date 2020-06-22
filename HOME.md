@@ -3,3 +3,4 @@
 1. [配信 API リファレンス](https://d33kh29z048fix.cloudfront.net/ad/index.html)
 1. [イベント計測 API リファレンス](https://d33kh29z048fix.cloudfront.net/ev/index.html)
 1. [[レコメンド API リファレンス（ドラフト）]]
+1. [[実装マニュアル（テスト環境）]]
