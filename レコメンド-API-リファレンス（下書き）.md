@@ -49,57 +49,19 @@ curl "https://example.com"
 
 ```json
 {
-  "id": "bqv4fmha9qci2ebul6a0",
-  "status": "success",
-  "ad_type": 0,
-  "num": 3,
-  "list": [
+  "query_id": "string",
+  "pageInfo": {
+    "total": 0,
+    "count": 0,
+    "page": 0,
+    "pageCount": 0
+  },
+  "hits": [
     {
-      "backend": "RecommendEngine",
-      "raw": "[rawの中身はproductと同一]",
-      "product": {
-        "id": "11873574",
-        "product_id": "11873574",
-        "title": "広告確認用Tシャツ",
-        "description": null,
-        "on_sale": false,
-        "price": "0",
-        "sales_price": "0",
-        "discount_rate": "NaN",
-        "point_value": null,
-        "is_available": true,
-        "main_image_link": "http://example.com/1.jpg",
-        "additional_image_link": "https://example.com/1.jpg",
-        "free_shipping": false,
-        "shop_name": "広告わくわく105",
-        "shop_id": "2183568"
-      },
-      "tracking": {
-        "imp": {
-          "url": "https://ev.tpocdm.de/v1/ev/?ev=imp&id=bqv4fmha9qci2ebul6a0&di=di08-4&org=testOrg&tpoid=mnopqrs:req_3:DS-E:1.4:DU-C_item3:DU-C_item_version3::DU-C:8.5:11873574",
-          "type": 1,
-          "seq": 0
-        },
-        "click": {
-          "rd": "https://ev.tpocdm.de/v1/ev/?id=bqv4fmha9qci2ebul6a0&di=di08-4&org=testOrg&ev=rd&rd=https://e.s4p.jp/e?p=c3NfZXZfAQBzgwQZwd3eEgVrhRKLxgHmynTGUE69VAwC1_QyIZTYLBu6CuRUlpFfPLkA55kdwPzv26WnFXkHmsDpmIRgpNbHb52O-G4G7WQmWMwc2ySxmvXMHJSxCpqXdBOeMpiwqoIU9-LObM4gR0JX0HXrElrM3h1CjXshdzjEfE9cJo0QfYVnqhJs230ZeDu3SkcxlYhyKnBo_aVX1xFOskTsyeCPLNDPKBxocCdEubqgAkVvHPW5D6USqUEp1c92OtJ57YKhT2KqOVAztGeTaQP5lQoVigVutv6pHJpwsHgDEf2qsUMDHWlqqcKcMQ-7FWYfbZkSwRhswFyq2gZjl9Msfke2VzhfyZT2HIvPphEDlD-1fx7M5Pbv6jJhwFUYN7yGEibkZM_EUhIM7Q",
-          "cl": [
-            {
-              "url": "https://ev.tpocdm.de/v1/ev/?id=bqv4fmha9qci2ebul6a0&di=di08-4&org=testOrg&ev=cl",
-              "type": 3,
-              "seq": 0
-            }
-          ],
-          "link": "https://example.com/item/1"
-        },
-        "viewables": [
-          {
-            "url": "https://ev.tpocdm.de/v1/ev/?ev=view&id=bqv4fmha9qci2ebul6a0&di=di08-4&org=testOrg&tpoid=mnopqrs:req_3:DS-E:1.4:DU-C_item3:DU-C_item_version3::DU-C:8.5:11873574",
-            "type": 2,
-            "seq": 0
-          }
-        ],
-        "events": null
-      }
+      "rec_id": "sc2r-aG9nZXwxfDF8MXwxfDI",
+      "seq_exhibit_id": 1,
+      "categ_id": 1,
+      "seq_shop_id": 1
     }
   ]
 }
