@@ -30,7 +30,6 @@
 | クエリ | include.category_id2   | レスポンスに含めるカテゴリID2。カンマ(,)繋ぎで複数指定可能。                                                                                                                    |
 | クエリ | exclude.product_id           | レスポンスから除外する商品ID。繋ぎで複数指定可能。  
 |                                                                                                                               
-|
 | クエリ | exclude.product_id           | レスポンスから除外する商品ID。繋ぎで複数指定可能。  
 |
 | クエリ | include.product_id| レスポンスに含める商品ID。カンマ(,)繋ぎで複数指定可能。                                                                                                                                
