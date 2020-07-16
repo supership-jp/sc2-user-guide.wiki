@@ -93,10 +93,9 @@ curl "https://example.com"
 | クエリ | score_min|  スコアがこれより低い商品はレスポンスしない(スコアのレンジは 0-1)  |                                                                                                                            
 | クエリ | score_max           | スコアがこれより高い商品はレスポンスしない(スコアのレンジは 0-1)（socre_min以上の値を設定） |                                                                                                                                 
 | クエリ | index               | 取得開始位置(デフォルト: 0)。ページング時に利用。先頭が 0 の index                                                                                                                                 |
-| クエリ | boost               | 直近閲覧した商品のスコアが高くなるようスコアに係数を掛けブーストする.(ex: 会員 ID ごとに直近閲覧した商品を 5 つ保持。直近閲覧した商品に比重を重くして、3:3:2:1:1 の比率で混ぜて表示順はランダムに) |
 | クエリ | sort                | 降順=desc/昇順=asc/ランダム=random                                                                                                                                                                 |
-| Cookie | tpou                | ユーザー識別子(ex: tpou=b8hpcg8hv3amvi9dol0g)                                                                                                                                                      |
-| Cookie | ss_uid              | S4Ads 用のユーザ識別子（ex: ss_uid=16fc22081d4_805ace84-080f-4aca-b80e-b8604ffd4585）                                                                                                              |
+| Cookie | ss_uid                |  S4Ads 用のユーザ識別子（ex: ss_uid=16fc22081d4_805ace84-080f-4aca-b80e-b8604ffd4585）                                                                                                                                                      |
+| Cookie | mid  (必須)            | メディア発行のユーザID                                                                                                             |
 
 リクエスト:
 
