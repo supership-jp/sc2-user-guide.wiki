@@ -95,12 +95,12 @@ curl "https://example.com"
 | クエリ | index               | 取得開始位置(デフォルト: 0)。ページング時に利用。先頭が 0 の index                                                                                                                                 |
 | クエリ | sort                | 降順=desc/昇順=asc/ランダム=random                                                                                                                                                                 |
 | Cookie | ss_uid                |  S4Ads 用のユーザ識別子（ex: ss_uid=16fc22081d4_805ace84-080f-4aca-b80e-b8604ffd4585）                                                                                                                                                      |
-| Cookie | mid  (必須)            | メディア発行のユーザID                                                                                                          |
-| Cookie | shop_id           | 店舗ID                                                                                                          |
-| Cookie | product_id            | 商品ID                                                                                                          |
-| Cookie | category_id            | カテゴリID                                                                                                         |
-| Cookie | category_id1            | 第1階層カテゴリID                                                                                                          |
-| Cookie | category_id2           | 第2階層カテゴリID                                                                                                          |
+| クエリ  | mid  (必須)            | メディア発行のユーザID                                                                                                          |
+| クエリ  | shop_id           | 店舗ID                                                                                                          |
+| クエリ  | product_id            | 商品ID                                                                                                          |
+| クエリ  | category_id            | カテゴリID                                                                                                         |
+| クエリ  | category_id1            | 第1階層カテゴリID                                                                                                          |
+| クエリ  | category_id2           | 第2階層カテゴリID                                                                                                          |
 
 リクエスト:
 
@@ -111,7 +111,11 @@ curl "https://example.com"
 レスポンス:
 
 レスポンスの中身は S4Ads-Recommend-API に準拠する.
-
+| 種別   | パラメータ名        | 概要                                                                                                                                                                                               |
+| ------ | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| クエリ | query_id           | クエリのキャッシュを取るようにしてその識別子を設定するか確認中・                                                                                                                       |
+| クエリ | pageInfo             | ページ情報 (total=ヒットした総件数、count=件数、page=ページ位置、pageCount=総ページ数)                                                                                                                                                          |
+| クエリ |hits    | クエリーの結果。                                                                                                                                |
 
 
 ```json
