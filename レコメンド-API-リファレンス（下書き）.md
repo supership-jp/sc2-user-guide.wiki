@@ -57,21 +57,21 @@ curl "https://example.com"
 
 ```json
 {
-  "query_id": "string",
-  "pageInfo": {
-    "total": 0,
-    "count": 0,
-    "page": 0,
-    "pageCount": 0
-  },
-  "hits": [
-    {
-      "rec_id": "sc2r-aG9nZXwxfDF8MXwxfDI",
-      "seq_exhibit_id": 1,
-      "categ_id": 1,
-      "seq_shop_id": 1
-    }
-  ]
+"query_id": "string",
+"pageInfo": {
+"total": 0,
+"count": 0,
+"page": 0,
+"pageCount": 0
+},
+"hits": [
+{
+"rec_id": "sc2r-aG9nZXwxfDF8MXwxfDI",
+"seq_exhibit_id": 1,
+"categ_id": 1,
+"seq_shop_id": 1
+}
+]
 }
 ```
 
@@ -138,7 +138,12 @@ curl "https://example.com"
 "pageCount": 0
 },
 "hits": [
-{}
+{
+"rec_id": "sc2r-aG9nZXwxfDF8MXwxfDI",
+"seq_exhibit_id": 1,
+"categ_id": 1,
+"seq_shop_id": 1
+}
 ]
 }
 ```
@@ -188,7 +193,12 @@ curl "https://example.com"
 {
 "query_id": "string",
 "hits": [
-{}
+{
+"rec_id": "sc2r-aG9nZXwxfDF8MXwxfDI",
+"seq_exhibit_id": 1,
+"categ_id": 1,
+"seq_shop_id": 1
+}
 ]
 }
 ```
@@ -220,7 +230,10 @@ curl "https://example.com"
 {
 "query_id": "string",
 "hits": [
-{}
+{
+"rec_id": "sc2r-aG9nZXwxfDF8MXwxfDI",
+"categ_id": 1
+}
 ]
 }
 ```
@@ -275,7 +288,12 @@ curl "https://example.com"
 {
 "query_id": "string",
 "hits": [
-{}
+{
+"rec_id": "sc2r-aG9nZXwxfDF8MXwxfDI",
+"seq_exhibit_id": 1,
+"categ_id": 1,
+"seq_shop_id": 1
+}
 ]
 }
 ```
