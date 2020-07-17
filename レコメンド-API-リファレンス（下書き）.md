@@ -6,6 +6,7 @@
 2. アイテムベース API
 3. カテゴリランキング API
 4. 商品ランキング API
+5.リアルタイムレコメンド
 
 ## ユーザーベース API
 
@@ -24,6 +25,8 @@
 | クエリ | size                | 取得件数                                                                                                                                                                                           |
 | クエリ | exclude.shop_id     | レスポンスから除外するショップ ID。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
 | クエリ | include.shop_id      | レスポンスに含めるショップID。カンマ(,)繋ぎで複数指定可能。                                                                                                               |
+| クエリ | exclude.category_id | レスポンスから除外するカテゴリ ID。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
+| クエリ | include.category_id  | レスポンスに含めるカテゴリID。カンマ(,)繋ぎで複数指定可能。                                                                                                                |
 | クエリ | exclude.category_id1 | レスポンスから除外するカテゴリ ID1。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
 | クエリ | include.category_id1  | レスポンスに含めるカテゴリID1。カンマ(,)繋ぎで複数指定可能。                                                                                                                |
 | クエリ | exclude.category_id2  |レスポンスから除外するカテゴリID2。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
@@ -89,6 +92,8 @@ curl "https://example.com"
 | クエリ | org                 | 本システムが発行する 利用契約ごとの ID                                                                                                                                                             |
 | クエリ | exclude.shop_id     | レスポンスから除外するショップ ID。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
 | クエリ | include.shop_id      | レスポンスに含めるショップID。カンマ(,)繋ぎで複数指定可能。                                                                                                               |
+| クエリ | exclude.category_id | レスポンスから除外するカテゴリ ID。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
+| クエリ | include.category_id  | レスポンスに含めるカテゴリID。カンマ(,)繋ぎで複数指定可能。                                                                                                                |
 | クエリ | exclude.category_id1 | レスポンスから除外するカテゴリ ID1。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
 | クエリ | include.category_id1  | レスポンスに含めるカテゴリID1。カンマ(,)繋ぎで複数指定可能。                                                                                                                |
 | クエリ | exclude.category_id2  |レスポンスから除外するカテゴリID2。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
@@ -150,6 +155,8 @@ curl "https://example.com"
 | クエリ | size                | 取得件数                                                                                                                                                                                           |
 | クエリ | exclude.shop_id     | レスポンスから除外するショップ ID。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
 | クエリ | include.shop_id      | レスポンスに含めるショップID。カンマ(,)繋ぎで複数指定可能。                                                                                                               |
+| クエリ | exclude.category_id | レスポンスから除外するカテゴリ ID。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
+| クエリ | include.category_id  | レスポンスに含めるカテゴリID。カンマ(,)繋ぎで複数指定可能。                                                                                                                |
 | クエリ | exclude.category_id1 | レスポンスから除外するカテゴリ ID1。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
 | クエリ | include.category_id1  | レスポンスに含めるカテゴリID1。カンマ(,)繋ぎで複数指定可能。                                                                                                                |
 | クエリ | exclude.category_id2  |レスポンスから除外するカテゴリID2。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
@@ -189,14 +196,11 @@ curl "https://example.com"
 
 | 種別   | パラメータ名        | 概要                                                                                  |
 | ------ | ------------------- | ------------------------------------------------------------------------------------- |
-| クエリ | data_type           | データファイル種別。事前にマスタにセットしたデータファイル種別に基づき設定.           |
-| クエリ | org                 | 本システムが発行する 利用契約ごとの ID                                                |
-| クエリ | size                | 取得件数                                                                              |
-| クエリ | exclude.category_id | レスポンスから除外するカテゴリ ID。カンマ(,)つなぎで複数指定可能。                    |
-| クエリ | filter.category_id  | カテゴリ ID が等しくなる商品だけをレスポンスに含む。カンマ(,)つなぎで複数指定可能。   |
-| クエリ | index               | 取得開始位置(デフォルト: 0)。ページング時に利用。先頭が 0 の index                    |
-| Cookie | tpou                | ユーザー識別子(ex: tpou=b8hpcg8hv3amvi9dol0g)                                         |
-| Cookie | ss_uid              | S4Ads 用のユーザ識別子（ex: ss_uid=16fc22081d4_805ace84-080f-4aca-b80e-b8604ffd4585） |
+| クエリ | org   (必須)                | 本システムが発行する 利用契約ごとの ID                                                                                                                                                             |
+| クエリ | size                | 取得件数                                                                                                                                                                                           |
+| Cookie | ss_uid                |  S4Ads 用のユーザ識別子（ex: ss_uid=16fc22081d4_805ace84-080f-4aca-b80e-b8604ffd4585）                                                                                                                                                      |
+| Cookie | mid  (必須)            | メディア発行のユーザID                                                                                                             |
+|category_id1          | 第1階層カテゴリID                                                                                                             |
 
 リクエスト:
 
@@ -207,50 +211,70 @@ curl "https://example.com"
 レスポンス:
 
 レスポンスの中身は S4Ads-Recommend-API に準拠する.
+| クエリ | query_id           | クエリのキャッシュを取るようにしてその識別子を設定するか確認中。                                                                                                                     |
+| クエリ |hits(必須)    | クエリーの結果(rec_id=レコメンドID、categ_id=カテゴリID)                                                                                                                                |
+```json
+{
+"query_id": "string",
+"hits": [
+{}
+]
+}
+```
+
+## リアルタイムレコメンド
+
+リクエストパラメータ:
+
+| 種別   | パラメータ名        | 概要                                                                                  |
+| ------ | ------------------- | ------------------------------------------------------------------------------------- |
+| クエリ | data_type           | データファイル種別。事前にマスタにセットしたデータファイル種別に基づき設定.                                                                                                                        |
+| クエリ | org                 | 本システムが発行する 利用契約ごとの ID                                                                                                                                                             |
+| クエリ | size                | 取得件数                                                                                                                                                                                           |
+| クエリ | exclude.shop_id     | レスポンスから除外するショップ ID。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
+| クエリ | include.shop_id      | レスポンスに含めるショップID。カンマ(,)繋ぎで複数指定可能。                                                                                                               |
+| クエリ | exclude.category_id | レスポンスから除外するカテゴリ ID。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
+| クエリ | include.category_id  | レスポンスに含めるカテゴリID。カンマ(,)繋ぎで複数指定可能。                                                                                                                |
+| クエリ | exclude.category_id1 | レスポンスから除外するカテゴリ ID1。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
+| クエリ | include.category_id1  | レスポンスに含めるカテゴリID1。カンマ(,)繋ぎで複数指定可能。                                                                                                                |
+| クエリ | exclude.category_id2  |レスポンスから除外するカテゴリID2。カンマ(,)繋ぎで複数指定可能。                                                                                                                                 |
+| クエリ | include.category_id2   | レスポンスに含めるカテゴリID2。カンマ(,)繋ぎで複数指定可能。                                                                                                                    |
+| クエリ | exclude.product_id           | レスポンスから除外する商品ID。繋ぎで複数指定可能。  
+| クエリ | include.product_id| レスポンスに含める商品ID。カンマ(,)繋ぎで複数指定可能。|                                                                                                                                
+| クエリ | score_min|  スコアがこれより低い商品はレスポンスしない(スコアのレンジは 0-1)  |                                                                                                                            
+| クエリ | score_max           | スコアがこれより高い商品はレスポンスしない(スコアのレンジは 0-1)（socre_min以上の値を設定） |                                                                                                                                 
+| クエリ | index               | 取得開始位置(デフォルト: 0)。ページング時に利用。先頭が 0 の index                                                                                                                                 |
+| クエリ | sort                | 降順=desc/昇順=asc/ランダム=random                                                                                                                                                                 |
+| Cookie | ss_uid                |  S4Ads 用のユーザ識別子（ex: ss_uid=16fc22081d4_805ace84-080f-4aca-b80e-b8604ffd4585）                                                                                                                                                      |
+| クエリ  | mid  (必須)            | メディア発行のユーザID                                                                                                          |
+| クエリ  | shop_id           | 店舗ID                                                                                                          |
+| クエリ  | product_id            | 商品ID                                                                                                          |
+| クエリ  | category_id            | カテゴリID                                                                                                         |
+| クエリ  | category_id1            | 第1階層カテゴリID                                                                                                          |
+| クエリ  | category_id2           | 第2階層カテゴリID                                                                                                          |
+| クエリ  | weight          |重み (scoreへの履歴の影響度合い)                                                                                                         |
+
+リクエスト:
+
+```sh
+curl "https://example.com"
+```
+
+レスポンス:
+
+レスポンスの中身は S4Ads-Recommend-API に準拠する.
+| クエリ | query_id           | クエリのキャッシュを取るようにしてその識別子を設定するか確認中。                                                                                                                     |
+| クエリ |hits(必須)    | クエリーの結果(rec_id=レコメンドID、seq_exhibit_id=ロットナンバー（商品ID）、categ_id=カテゴリID、seq_shop_id=ショップID)                                                                                                                                |
 
 ```json
 {
-  "id": "bqv4fmha9qci2ebul6a0",
-  "status": "success",
-  "ad_type": 0,
-  "num": 3,
-  "list": [
-    {
-      "backend": "RecommendEngine",
-      "raw": "[rawの中身はcategoryと同一]",
-      "category": {
-        "id": "1234"
-      },
-      "tracking": {
-        "imp": {
-          "url": "https://ev.tpocdm.de/v1/ev/?ev=imp&id=bqv4fmha9qci2ebul6a0&di=di08-4&org=testOrg&tpoid=mnopqrs:req_3:DS-E:1.4:DU-C_item3:DU-C_item_version3::DU-C:8.5:11873574",
-          "type": 1,
-          "seq": 0
-        },
-        "click": {
-          "rd": "https://ev.tpocdm.de/v1/ev/?id=bqv4fmha9qci2ebul6a0&di=di08-4&org=testOrg&ev=rd&rd=https://e.s4p.jp/e?p=c3NfZXZfAQBzgwQZwd3eEgVrhRKLxgHmynTGUE69VAwC1_QyIZTYLBu6CuRUlpFfPLkA55kdwPzv26WnFXkHmsDpmIRgpNbHb52O-G4G7WQmWMwc2ySxmvXMHJSxCpqXdBOeMpiwqoIU9-LObM4gR0JX0HXrElrM3h1CjXshdzjEfE9cJo0QfYVnqhJs230ZeDu3SkcxlYhyKnBo_aVX1xFOskTsyeCPLNDPKBxocCdEubqgAkVvHPW5D6USqUEp1c92OtJ57YKhT2KqOVAztGeTaQP5lQoVigVutv6pHJpwsHgDEf2qsUMDHWlqqcKcMQ-7FWYfbZkSwRhswFyq2gZjl9Msfke2VzhfyZT2HIvPphEDlD-1fx7M5Pbv6jJhwFUYN7yGEibkZM_EUhIM7Q",
-          "cl": [
-            {
-              "url": "https://ev.tpocdm.de/v1/ev/?id=bqv4fmha9qci2ebul6a0&di=di08-4&org=testOrg&ev=cl",
-              "type": 3,
-              "seq": 0
-            }
-          ],
-          "link": "https://example.com/item/1"
-        },
-        "viewables": [
-          {
-            "url": "https://ev.tpocdm.de/v1/ev/?ev=view&id=bqv4fmha9qci2ebul6a0&di=di08-4&org=testOrg&tpoid=mnopqrs:req_3:DS-E:1.4:DU-C_item3:DU-C_item_version3::DU-C:8.5:11873574",
-            "type": 2,
-            "seq": 0
-          }
-        ],
-        "events": null
-      }
-    }
-  ]
+"query_id": "string",
+"hits": [
+{}
+]
 }
 ```
+
 
 ## データファイル一覧
 
