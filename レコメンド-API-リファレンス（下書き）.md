@@ -158,7 +158,9 @@ curl "https://example.com"
 | クエリ | include.product_id| レスポンスに含める商品ID。カンマ(,)繋ぎで複数指定可能。|                                                                                                                                
 | クエリ | score_min|  スコアがこれより低い商品はレスポンスしない(スコアのレンジは 0-1)  |                                                                                                                            
 | クエリ | score_max           | スコアがこれより高い商品はレスポンスしない(スコアのレンジは 0-1)（socre_min以上の値を設定） |    
-
+| Cookie | ss_uid                |  S4Ads 用のユーザ識別子（ex: ss_uid=16fc22081d4_805ace84-080f-4aca-b80e-b8604ffd4585）                                                                                                                                                      |
+| Cookie | mid  (必須)            | メディア発行のユーザID                                                                                                             |
+|category_id1          | 第1階層カテゴリID                                                                                                             |
 リクエスト:
 
 ```sh
