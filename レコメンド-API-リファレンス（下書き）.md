@@ -38,7 +38,7 @@
 | クエリ | index               | 取得開始位置(デフォルト: 0)。ページング時に利用。先頭が 0 の index                                                                                                                                 |
 | クエリ | sort                | 降順=desc/昇順=asc/ランダム=random                                                                                                                                                                 |
 | Cookie | ss_uid                |  S4Ads 用のユーザ識別子（ex: ss_uid=16fc22081d4_805ace84-080f-4aca-b80e-b8604ffd4585）                                                                                                                                                      |
-| Cookie | mid  (必須)            | メディア発行のユーザID                                                                                                             |
+| クエリ | mid  (必須)            | メディア発行のユーザID                                                                                                             |
 
 リクエスト:
 
@@ -166,8 +166,9 @@ curl "https://example.com"
 | クエリ | score_min|  スコアがこれより低い商品はレスポンスしない(スコアのレンジは 0-1)  |                                                                                                                            
 | クエリ | score_max           | スコアがこれより高い商品はレスポンスしない(スコアのレンジは 0-1)（socre_min以上の値を設定） |    
 | Cookie | ss_uid                |  S4Ads 用のユーザ識別子（ex: ss_uid=16fc22081d4_805ace84-080f-4aca-b80e-b8604ffd4585）                                                                                                                                                      |
-| Cookie | mid  (必須)            | メディア発行のユーザID                                                                                                             |
-|category_id1          | 第1階層カテゴリID                                                                                                             |
+| クエリ| mid  (必須)            | メディア発行のユーザID                                                                                                             |
+| クエリ |category_id1          | 第1階層カテゴリID |    
+
 
 リクエスト:
 
@@ -199,8 +200,8 @@ curl "https://example.com"
 | クエリ | org   (必須)                | 本システムが発行する 利用契約ごとの ID                                                                                                                                                             |
 | クエリ | size                | 取得件数                                                                                                                                                                                           |
 | Cookie | ss_uid                |  S4Ads 用のユーザ識別子（ex: ss_uid=16fc22081d4_805ace84-080f-4aca-b80e-b8604ffd4585）                                                                                                                                                      |
-| Cookie | mid  (必須)            | メディア発行のユーザID                                                                                                             |
-|category_id1          | 第1階層カテゴリID                                                                                                             |
+| クエリ | mid  (必須)            | メディア発行のユーザID                                                                                                             |
+| クエリ  | category_id1            | 第1階層カテゴリID                                                                                                          |
 
 リクエスト:
 
