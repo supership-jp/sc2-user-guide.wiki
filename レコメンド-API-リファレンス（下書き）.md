@@ -51,9 +51,9 @@ curl "https://example.com"
 レスポンスの中身は S4Ads-Recommend-API に準拠する.
 | 種別   | パラメータ名        | 概要                                                                                                                                                                                               |
 | ------ | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| クエリ | query_id           | クエリのキャッシュを取るようにしてその識別子を設定するか確認中。                                                                                                                       |
-| クエリ | pageInfo             | ページ情報 (total=ヒットした総件数、count=件数、page=ページ位置、pageCount=総ページ数)                                                                                                                                                          |
-| クエリ |hits(必須)     | クエリーの結果(rec_id=レコメンドID、seq_exhibit_id=ロットナンバー（商品ID）、categ_id=カテゴリID、seq_shop_id=ショップID)                                                                                                                                |
+| レスポンス | query_id           | クエリのキャッシュを取るようにしてその識別子を設定するか確認中。                                                                                                                       |
+| レスポンス | pageInfo             | ページ情報 (total=ヒットした総件数、count=件数、page=ページ位置、pageCount=総ページ数)                                                                                                                                                          |
+| レスポンス |hits(必須)     | クエリーの結果(rec_id=レコメンドID、seq_exhibit_id=ロットナンバー（商品ID）、categ_id=カテゴリID、seq_shop_id=ショップID)                                                                                                                                |
 
 ```json
 {
@@ -123,9 +123,9 @@ curl "https://example.com"
 レスポンスの中身は S4Ads-Recommend-API に準拠する.
 | 種別   | パラメータ名        | 概要                                                                                                                                                                                               |
 | ------ | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| クエリ | query_id           | クエリのキャッシュを取るようにしてその識別子を設定するか確認中。                                                                                                                     |
-| クエリ | pageInfo             | ページ情報 (total=ヒットした総件数、count=件数、page=ページ位置、pageCount=総ページ数)                                                                                                                                                          |
-| クエリ |hits(必須)    | クエリーの結果(rec_id=レコメンドID、seq_exhibit_id=ロットナンバー（商品ID）、categ_id=カテゴリID、seq_shop_id=ショップID)                                                                                                                                |
+| レスポンス | query_id           | クエリのキャッシュを取るようにしてその識別子を設定するか確認中。                                                                                                                     |
+| レスポンス | pageInfo             | ページ情報 (total=ヒットした総件数、count=件数、page=ページ位置、pageCount=総ページ数)                                                                                                                                                          |
+| レスポンス |hits(必須)    | クエリーの結果(rec_id=レコメンドID、seq_exhibit_id=ロットナンバー（商品ID）、categ_id=カテゴリID、seq_shop_id=ショップID)                                                                                                                                |
 
 
 ```json
@@ -179,9 +179,9 @@ curl "https://example.com"
 レスポンス:
 
 レスポンスの中身は S4Ads-Recommend-API に準拠する.
-| クエリ | query_id           | クエリのキャッシュを取るようにしてその識別子を設定するか確認中。                                                                                                                     |
-| クエリ | pageInfo             | ページ情報 (total=ヒットした総件数、count=件数、page=ページ位置、pageCount=総ページ数)                                                                                                                                                          |
-| クエリ |hits(必須)    | クエリーの結果(rec_id=レコメンドID、seq_exhibit_id=ロットナンバー（商品ID）、categ_id=カテゴリID、seq_shop_id=ショップID)                                                                                                                                |
+| レスポンス | query_id           | クエリのキャッシュを取るようにしてその識別子を設定するか確認中。                                                                                                                     |
+| レスポンス | pageInfo             | ページ情報 (total=ヒットした総件数、count=件数、page=ページ位置、pageCount=総ページ数)                                                                                                                                                          |
+| レスポンス |hits(必須)    | クエリーの結果(rec_id=レコメンドID、seq_exhibit_id=ロットナンバー（商品ID）、categ_id=カテゴリID、seq_shop_id=ショップID)                                                                                                                                |
 ```json
 {
 "query_id": "string",
@@ -264,8 +264,8 @@ curl "https://example.com"
 レスポンス:
 
 レスポンスの中身は S4Ads-Recommend-API に準拠する.
-| クエリ | query_id           | クエリのキャッシュを取るようにしてその識別子を設定するか確認中。                                                                                                                     |
-| クエリ |hits(必須)    | クエリーの結果(rec_id=レコメンドID、seq_exhibit_id=ロットナンバー（商品ID）、categ_id=カテゴリID、seq_shop_id=ショップID)                                                                                                                                |
+| レスポンス | query_id           | クエリのキャッシュを取るようにしてその識別子を設定するか確認中。                                                                                                                     |
+| レスポンス |hits(必須)    | クエリーの結果(rec_id=レコメンドID、seq_exhibit_id=ロットナンバー（商品ID）、categ_id=カテゴリID、seq_shop_id=ショップID)                                                                                                                                |
 
 ```json
 {
