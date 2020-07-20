@@ -57,23 +57,53 @@ curl "https://example.com"
 
 ```json
 {
-"query_id": "string",
-"pageInfo": {
-"total": 0,
-"count": 0,
-"page": 0,
-"pageCount": 0
-},
-"hits": [
-{
-"rec_id": "sc2r-aG9nZXwxfDF8MXwxfDI",
-"seq_exhibit_id": 1,
-"categ_id": 1,
-"seq_shop_id": 1
-}
-]
-}
-```
+  "id": "aed917f3-afc7-4424-8872-d0333c92dfd0",
+  "status": "success",
+  "ad_type": 1,
+  "num": 1,
+  "list": [
+    {
+      "backend": "SC2-R",
+      "raw": {
+        "rec_id": "sc2r-aG9nZXwxfDF8MXwxfDI",
+        "seq_exhibit_id": 1,
+        "categ_id": 1,
+        "seq_shop_id": 1
+      },
+      "product": {
+        "id": "sc2r-aG9nZXwxfDF8MXwxfDI",
+        "product_id": 1,
+        "shop_id": 1,
+        "category_id": 1
+      },
+      "tracking": {
+        "imp": {
+          "url": "https://ev.tpocdm.de/v1/ev?ev=imp&id=bsajohe4t9k8m0lg41u0&di=bw3g56m40rw006rajwh0&org=1&tpoid=1:577:368:358:1:309:1::489:1:sc2r-aG9nZXwxfDF8MXwxfDI",
+          "type": 1,
+          "seq": 0
+        },
+        "click": {
+          "rd": "https://ev.tpocdm.de/v1/ev?id=bsajohe4t9k8m0lg41u0&di=bw3g56m40rw006rajwh0&org=1&tpoid=1:577:368:358:1:309:1::489:1:sc2r-aG9nZXwxfDF8MXwxfDI&ev=rd&rd=どうすんだ？？？",
+          "cl": [
+            {
+              "url": "https://ev.tpocdm.de/v1/ev?id=bsajohe4t9k8m0lg41u0&di=bw3g56m40rw006rajwh0&org=1&tpoid=1:577:368:358:1:309:1::489:1:sc2r-aG9nZXwxfDF8MXwxfDI&ev=cl",
+              "type": 3,
+              "seq": 0
+            }
+          ]
+        },
+        "viewable": [
+          {
+            "url": "https://ev.tpocdm.de/v1/ev?ev=view&id=bsajohe4t9k8m0lg41u0&di=bw3g56m40rw006rajwh0&org=1&tpoid=1:577:368:358:1:309:1::489:1:sc2r-aG9nZXwxfDF8MXwxfDI",
+            "type": 2,
+            "seq": 0
+          }
+        ],
+        "events": []
+      }
+    }
+  ]
+}``
 
 ## アイテムベース API
 
