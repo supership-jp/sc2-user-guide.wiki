@@ -28,6 +28,36 @@ soViewabilityParams.push({
 <script src="/assets/soviewability.js"></script>
 ```
 
+### 手動スタートモード
+- isManualStart: true　を指定する必要があります。
+- manualStartId に任意のIDを指定する必要があります。同一ページ内に複数枠ある場合は、それぞれ別々のIDを指定してください。
+​
+``` html
+<script type="text/javascript">
+var soViewabilityParams = soViewabilityParams || [];
+soViewabilityParams.push({
+  el: document.getElementById('adarea'), // viweable判定対象のElement optional
+  inviewUrl: 'http://hoge/inviewurl', // inview時に叩くurl（optional）
+  outviewUrl: 'http://hoge/outviewurl', // outview時に叩くurl（optional）
+  measuredUrl: 'http://hoge/measuredurl', // measured impression時に叩くurl（optional）
+  excludeUrl: 'http://hoge/excludeurl', // measured impressionじゃないときに叩くurl（optional）
+  inviewCallback: function() {}, // inview時のcallback（optional）
+  outviewCallback: function() {}, // outview時のcallback（optional）
+  measuredCallback: function() {}, // measured impression時のコールバック（optional）
+  excludeCallback: function() {}, // measured impressionじゃないときのコールバック（optional）
+  isManualStart: true, // 手動起動モード指定 手動モードの時は必須 (optional)
+  manualStartId: 'adarea1', // 枠ユニークID、手動スタートの識別IDとして使用の為必須 (optional)
+});
+</script>
+<script src="/assets/soviewability.js"></script>
+​
+<!-- 任意のタイミングで下記を実行 -->
+<script type="text/javascript">
+  window.soViewability.{manualStartId}.start();
+  // {manualStartId}には上記パラメータ設定時に指定したmanualStartIdを入力
+</script>
+​
+```
 ## ブラウザ標準の IntersectionObserver で計測するケース
 
 - 下記対応ブラウザを参照
