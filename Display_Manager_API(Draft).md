@@ -87,6 +87,10 @@ Request Body Schema:
 | \$.creatives[N].content.title       | -        | Object                | 255    | タイトル                                                                                                |
 | \$.creatives[N].content.description | -        | Object                | 4096   | 説明文                                                                                                  |
 | \$.creatives[N].content.cta         | -        | Object                | 255    | CTA ボタンテキスト                                                                                      |
+| \$.segments                         | -        | Array                 | -      | セグメントオブジェクトリスト. ターゲティング対象とするセグメントの情報のリスト.                         |
+| \$.segments[N]                      | -        | Object                | -      | セグメントオブジェクト.ターゲティング対象とするセグメントの情報.                                        |
+| \$.segments[N].segment_id           | -        | Integer               | 255    | 配信対象のセグメント ID.                                                                                |
+| \$.segments[N].attr_id              | -        | Integer               | 10     | 配信対象の属性 ID .                                                                                     |
 | image                               | Yes      | image/(jpg\|png\|gif) | 100MB  | 画像                                                                                                    |
 
 Sample:
