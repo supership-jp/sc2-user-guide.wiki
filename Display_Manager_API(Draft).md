@@ -83,10 +83,10 @@ Request Body Schema:
 | \$.creatives[N].click_url           | Yes      | Integer               | 4096   | 遷移先 URL.                                                                                             |
 | \$.creatives[N].weight              | -        | Integer               | 10     | 本オーダーにおける当該クリエイティブの配信ウェイト.                                                     |
 | \$.creatives[N].content             | Yes      | Object                | -      | 配信する素材の情報.                                                                                     |
-| \$.creatives[N].content.advertiser  | -        | Object                | 255    | 広告主名                                                                                                |
-| \$.creatives[N].content.title       | -        | Object                | 255    | タイトル                                                                                                |
-| \$.creatives[N].content.description | -        | Object                | 4096   | 説明文                                                                                                  |
-| \$.creatives[N].content.cta         | -        | Object                | 255    | CTA ボタンテキスト                                                                                      |
+| \$.creatives[N].content.advertiser  | -        | String                | 255    | 広告主名                                                                                                |
+| \$.creatives[N].content.title       | -        | String                | 255    | タイトル                                                                                                |
+| \$.creatives[N].content.description | -        | String                | 4096   | 説明文                                                                                                  |
+| \$.creatives[N].content.cta         | -        | String                | 255    | CTA ボタンテキスト                                                                                      |
 | \$.segments                         | -        | Array                 | -      | セグメントオブジェクトリスト. ターゲティング対象とするセグメントの情報のリスト.                         |
 | \$.segments[N]                      | -        | Object                | -      | セグメントオブジェクト.ターゲティング対象とするセグメントの情報.                                        |
 | \$.segments[N].segment_id           | -        | Integer               | 255    | 配信対象のセグメント ID.                                                                                |
@@ -127,6 +127,16 @@ order={
                 "description": null,
                 "cta": null
             }
+        }
+    ],
+    "segments": [
+        {
+            "segment_id": "gender",
+            "attr_id": "M"
+        },
+        {
+            "segment_id": "age",
+            "attr_id": "1"
         }
     ]
 }
@@ -180,6 +190,18 @@ Response:
           "description": null,
           "cta": null
         }
+      }
+    ],
+    "segments": [
+      {
+        "id": 1234567890,
+        "segment_id": "gender",
+        "attr_id": "M"
+      },
+      {
+        "id": 1234567890,
+        "segment_id": "age",
+        "attr_id": "1"
       }
     ]
   }
@@ -248,6 +270,18 @@ Response:
           }
         }
       }
+    ],
+    "segments": [
+      {
+        "id": 1234567890,
+        "segment_id": "gender",
+        "attr_id": "M"
+      },
+      {
+        "id": 1234567890,
+        "segment_id": "age",
+        "attr_id": "1"
+      }
     ]
   }
 }
@@ -260,31 +294,35 @@ Path: `https://dm.tpocdm.com/order-api/orders/{ID}`
 Request Body Schema:
 `multipart/form-data`形式で下記のパラメータが必要です.更新するカラムのみに値をセットします. 更新しないカラムには何もセットしないでください.
 
-| Path                                | Required | Type                  | Length | Description                                                                                             |
-| ----------------------------------- | -------- | --------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
-| order                               | Yes      | application/json      |        | オーダーオブジェクト                                                                                    |
-| \$.origin_id                        | -        | String                | 255    | 任意の ユニーク ID                                                                                      |
-| \$.name                             | -        | String                | 255    | 任意の名称                                                                                              |
-| \$.description                      | -        | String                | 255    | 任意の説明文                                                                                            |
-| \$.start_at                         | -        | Date String(ISO 8601) | 255    | 配信開始日                                                                                              |
-| \$.end_at                           | -        | Date String(ISO 8601) | 255    | 配信終了日                                                                                              |
-| \$.state                            | -        | Enum String           | 255    | ステータス. ACTIVE/INACTIVE から指定.INACTIVE の場合、このオーダーは配信されない.デフォルト値は ACTIVE. |
-| \$.locations                        | -        | Array                 | -      | ロケーションオブジェクトリスト. 配信対象とする枠の情報のリスト.                                         |
-| \$.locations[N]                     | -        | Object                | -      | ロケーションオブジェクト.配信対象とする枠の情報.最低 1 つは必要.                                        |
-| \$.locations[N].id                  | -        | Integer               | 255    | 配信対象の枠と本オーダーを紐付ける情報の ID.登録時に返却される.                                         |
-| \$.locations[N].location_id         | -        | Integer               | 255    | 配信対象の枠 ID.本システムで事前に発行したもの.                                                         |
-| \$.locations[N].weight              | -        | Integer               | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
-| \$.creatives                        | -        | Array                 | -      | クリエイティブオブジェクトリスト. 配信する素材のリスト.                                                 |
-| \$.creatives[N]                     | -        | Object                | -      | クリエイティブオブジェクト. 配信する素材.最低 1 つは必要.                                               |
-| \$.creatives[N].id                  | -        | Integer               | 4096   | クリエイティブオブジェクトと本オーダーを紐付ける ID. オーダー登録時に返却されるものを利用する.          |
-| \$.creatives[N].click_url           | -        | Integer               | 4096   | 遷移先 URL.                                                                                             |
-| \$.creatives[N].weight              | -        | Integer               | 10     | 本オーダーにおける当該クリエイティブの配信ウェイト.                                                     |
-| \$.creatives[N].content             | -        | Object                | -      | 配信する素材の情報.                                                                                     |
-| \$.creatives[N].content.advertiser  | -        | Object                | 255    | 広告主名                                                                                                |
-| \$.creatives[N].content.title       | -        | Object                | 255    | タイトル                                                                                                |
-| \$.creatives[N].content.description | -        | Object                | 4096   | 説明文                                                                                                  |
-| \$.creatives[N].content.cta         | -        | Object                | 255    | CTA ボタンテキスト                                                                                      |
-| image                               | -        | image/(jpg\|png\|gif) | 100MB  | 画像                                                                                                    |
+| Path                                | Required | Type                         | Length | Description                                                                                             |
+| ----------------------------------- | -------- | ---------------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
+| order                               | Yes      | application/json             |        | オーダーオブジェクト                                                                                    |
+| \$.origin_id                        | -        | String                       | 255    | 任意の ユニーク ID                                                                                      |
+| \$.name                             | -        | String                       | 255    | 任意の名称                                                                                              |
+| \$.description                      | -        | String                       | 255    | 任意の説明文                                                                                            |
+| \$.start_at                         | -        | Date String(ISO 8601)        | 255    | 配信開始日                                                                                              |
+| \$.end_at                           | -        | Date String(ISO 8601)        | 255    | 配信終了日                                                                                              |
+| \$.state                            | -        | Enum String                  | 255    | ステータス. ACTIVE/INACTIVE から指定.INACTIVE の場合、このオーダーは配信されない.デフォルト値は ACTIVE. |
+| \$.locations                        | -        | Array                        | -      | ロケーションオブジェクトリスト. 配信対象とする枠の情報のリスト.                                         |
+| \$.locations[N]                     | -        | Object                       | -      | ロケーションオブジェクト.配信対象とする枠の情報.最低 1 つは必要.                                        |
+| \$.locations[N].id                  | -        | Integer                      | 255    | 配信対象の枠と本オーダーを紐付ける情報の ID.登録時に返却される.                                         |
+| \$.locations[N].location_id         | -        | Integer                      | 255    | 配信対象の枠 ID.本システムで事前に発行したもの.                                                         |
+| \$.locations[N].weight              | -        | Integer                      | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
+| \$.creatives                        | -        | Array                        | -      | クリエイティブオブジェクトリスト. 配信する素材のリスト.                                                 |
+| \$.creatives[N]                     | -        | Object                       | -      | クリエイティブオブジェクト. 配信する素材.最低 1 つは必要.                                               |
+| \$.creatives[N].id                  | -        | Integer                      | 4096   | クリエイティブオブジェクトと本オーダーを紐付ける ID. オーダー登録時に返却されるものを利用する.          |
+| \$.creatives[N].click_url           | -        | Integer                      | 4096   | 遷移先 URL.                                                                                             |
+| \$.creatives[N].weight              | -        | Integer                      | 10     | 本オーダーにおける当該クリエイティブの配信ウェイト.                                                     |
+| \$.creatives[N].content             | -        | Object                       | -      | 配信する素材の情報.                                                                                     |
+| \$.creatives[N].content.advertiser  | -        | String                       | 255    | 広告主名                                                                                                |
+| \$.creatives[N].content.title       | -        | String                       | 255    | タイトル                                                                                                |
+| \$.creatives[N].content.description | -        | String                       | 4096   | 説明文                                                                                                  |
+| \$.creatives[N].content.cta         | -        | String                       | 255    | CTA ボタンテキスト                                                                                      |
+| \$.segments                         | -        | Array                        | -      | セグメントオブジェクトリスト. ターゲティング対象とするセグメントの情報のリスト.                         |
+| \$.segments[N]                      | -        | Object                       | -      | セグメントオブジェクト.ターゲティング対象とするセグメントの情報.                                        |
+| \$.segments[N].segment_id           | -        | Integer                      | 255    | 配信対象のセグメント ID.                                                                                |
+| \$.segments[N].attr_id              | -        | Integer                      | 10     | 配信対象の属性 ID .                                                                                     |
+| image                               | -        | Binary image/(jpg\|png\|gif) | 100MB  | 画像                                                                                                    |
 
 Sample Requests:
 
@@ -365,6 +403,18 @@ Response:
             "url": "https://image.tpocdm.com/image/xxxxxx.jpg"
           }
         }
+      }
+    ],
+    "segments": [
+      {
+        "id": 1234567890,
+        "segment_id": "gender",
+        "attr_id": "M"
+      },
+      {
+        "id": 1234567890,
+        "segment_id": "age",
+        "attr_id": "1"
       }
     ]
   }
