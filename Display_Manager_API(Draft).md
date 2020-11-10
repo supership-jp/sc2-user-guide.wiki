@@ -78,15 +78,14 @@ Request Body Schema:
 | \$.locations[N]                     | Yes      | Object                | -      | ロケーションオブジェクト.配信対象とする枠の情報.最低 1 つは必要.                                        |
 | \$.locations[N].id                  | Yes      | Integer               | 255    | 配信対象の枠 ID.本システムで事前に発行したもの.                                                         |
 | \$.locations[N].weight              | -        | Integer               | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
-| \$.creatives                        | Yes      | Array                 | -      | クリエイティブオブジェクトリスト. 配信する素材のリスト.                                                 |
-| \$.creatives[N]                     | Yes      | Object                | -      | クリエイティブオブジェクト. 配信する素材.最低 1 つは必要.                                               |
-| \$.creatives[N].click_url           | Yes      | Integer               | 4096   | 遷移先 URL.                                                                                             |
-| \$.creatives[N].weight              | -        | Integer               | 10     | 本オーダーにおける当該クリエイティブの配信ウェイト.                                                     |
-| \$.creatives[N].content             | Yes      | Object                | -      | 配信する素材の情報.                                                                                     |
-| \$.creatives[N].content.advertiser  | -        | String                | 255    | 広告主名                                                                                                |
-| \$.creatives[N].content.title       | -        | String                | 255    | タイトル                                                                                                |
-| \$.creatives[N].content.description | -        | String                | 4096   | 説明文                                                                                                  |
-| \$.creatives[N].content.cta         | -        | String                | 255    | CTA ボタンテキスト                                                                                      |
+| \$.creative                     | Yes      | Object                | -      | クリエイティブオブジェクト. 配信する素材.                                               |
+| \$.creative.click_url           | Yes      | Integer               | 4096   | 遷移先 URL.                                                                                             |
+| \$.creative.weight              | -        | Integer               | 10     | 本オーダーにおける当該クリエイティブの配信ウェイト.                                                     |
+| \$.creative.content             | Yes      | Object                | -      | 配信する素材の情報.                                                                                     |
+| \$.creative.content.advertiser  | -        | String                | 255    | 広告主名                                                                                                |
+| \$.creative.content.title       | -        | String                | 255    | タイトル                                                                                                |
+| \$.creative.content.description | -        | String                | 4096   | 説明文                                                                                                  |
+| \$.creative.content.cta         | -        | String                | 255    | CTA ボタンテキスト                                                                                      |
 | \$.segments                         | -        | Array                 | -      | セグメントオブジェクトリスト. ターゲティング対象とするセグメントの情報のリスト.                         |
 | \$.segments[N]                      | -        | Object                | -      | セグメントオブジェクト.ターゲティング対象とするセグメントの情報.                                        |
 | \$.segments[N].segment_id           | -        | Integer               | 255    | 配信対象のセグメント ID.                                                                                |
@@ -117,18 +116,16 @@ order={
             "weight": 0.33
         }
     ],
-    "creatives": [
-        {
-            "click_url": "http://wowma.jp/item/xxxxxxxx",
-            "weight": 0.33,
-            "content": {
-                "advertiser": "(店舗名)",
-                "title": "(テキスト/訴求文言)",
-                "description": null,
-                "cta": null
-            }
-        }
-    ],
+    "creative": {
+      "click_url": "http://wowma.jp/item/xxxxxxxx",
+      "weight": 0.33,
+      "content": {
+        "advertiser": "(店舗名)",
+        "title": "(テキスト/訴求文言)",
+        "description": null,
+        "cta": null
+      }
+    },
     "segments": [
         {
             "segment_id": "gender",
@@ -179,19 +176,17 @@ Response:
         "weight": 0.33
       }
     ],
-    "creatives": [
-      {
-        "id": 1234567890,
-        "click_url": "http://wowma.jp/item/xxxxxxxx",
-        "weight": 0.33,
-        "content": {
-          "advertiser": "(店舗名)",
-          "title": "(テキスト/訴求文言)",
-          "description": null,
-          "cta": null
-        }
+    "creative": {
+      "id": 1234567890,
+      "click_url": "http://wowma.jp/item/xxxxxxxx",
+      "weight": 0.33,
+      "content": {
+        "advertiser": "(店舗名)",
+        "title": "(テキスト/訴求文言)",
+        "description": null,
+        "cta": null
       }
-    ],
+    },
     "segments": [
       {
         "id": 1234567890,
@@ -256,21 +251,19 @@ Response:
         "weight": 0.33
       }
     ],
-    "creatives": [
-      {
-        "click_url": "http://wowma.jp/item/xxxxxxxx",
-        "weight": 0.33,
-        "content": {
-          "advertiser": "(店舗名)",
-          "title": "(テキスト/訴求文言)",
-          "description": null,
-          "cta": null,
-          "image": {
-            "url": "https://image.tpocdm.com/image/xxxxxx.jpg"
-          }
+    "creative": {
+      "click_url": "http://wowma.jp/item/xxxxxxxx",
+      "weight": 0.33,
+      "content": {
+        "advertiser": "(店舗名)",
+        "title": "(テキスト/訴求文言)",
+        "description": null,
+        "cta": null,
+        "image": {
+          "url": "https://image.tpocdm.com/image/xxxxxx.jpg"
         }
       }
-    ],
+    },
     "segments": [
       {
         "id": 1234567890,
@@ -308,16 +301,15 @@ Request Body Schema:
 | \$.locations[N].id                  | -        | Integer                      | 255    | 配信対象の枠と本オーダーを紐付ける情報の ID.登録時に返却される.                                         |
 | \$.locations[N].location_id         | -        | Integer                      | 255    | 配信対象の枠 ID.本システムで事前に発行したもの.                                                         |
 | \$.locations[N].weight              | -        | Integer                      | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
-| \$.creatives                        | -        | Array                        | -      | クリエイティブオブジェクトリスト. 配信する素材のリスト.                                                 |
-| \$.creatives[N]                     | -        | Object                       | -      | クリエイティブオブジェクト. 配信する素材.最低 1 つは必要.                                               |
-| \$.creatives[N].id                  | -        | Integer                      | 4096   | クリエイティブオブジェクトと本オーダーを紐付ける ID. オーダー登録時に返却されるものを利用する.          |
-| \$.creatives[N].click_url           | -        | Integer                      | 4096   | 遷移先 URL.                                                                                             |
-| \$.creatives[N].weight              | -        | Integer                      | 10     | 本オーダーにおける当該クリエイティブの配信ウェイト.                                                     |
-| \$.creatives[N].content             | -        | Object                       | -      | 配信する素材の情報.                                                                                     |
-| \$.creatives[N].content.advertiser  | -        | String                       | 255    | 広告主名                                                                                                |
-| \$.creatives[N].content.title       | -        | String                       | 255    | タイトル                                                                                                |
-| \$.creatives[N].content.description | -        | String                       | 4096   | 説明文                                                                                                  |
-| \$.creatives[N].content.cta         | -        | String                       | 255    | CTA ボタンテキスト                                                                                      |
+| \$.creative                     | -        | Object                       | -      | クリエイティブオブジェクト. 配信する素材.                                               |
+| \$.creative.id                  | -        | Integer                      | 4096   | クリエイティブオブジェクトと本オーダーを紐付ける ID. オーダー登録時に返却されるものを利用する.          |
+| \$.creative.click_url           | -        | Integer                      | 4096   | 遷移先 URL.                                                                                             |
+| \$.creative.weight              | -        | Integer                      | 10     | 本オーダーにおける当該クリエイティブの配信ウェイト.                                                     |
+| \$.creative.content             | -        | Object                       | -      | 配信する素材の情報.                                                                                     |
+| \$.creative.content.advertiser  | -        | String                       | 255    | 広告主名                                                                                                |
+| \$.creative.content.title       | -        | String                       | 255    | タイトル                                                                                                |
+| \$.creative.content.description | -        | String                       | 4096   | 説明文                                                                                                  |
+| \$.creative.content.cta         | -        | String                       | 255    | CTA ボタンテキスト                                                                                      |
 | \$.segments                         | -        | Array                        | -      | セグメントオブジェクトリスト. ターゲティング対象とするセグメントの情報のリスト.                         |
 | \$.segments[N]                      | -        | Object                       | -      | セグメントオブジェクト.ターゲティング対象とするセグメントの情報.                                        |
 | \$.segments[N].segment_id           | -        | Integer                      | 255    | 配信対象のセグメント ID.                                                                                |
@@ -345,14 +337,12 @@ image=@xxx.png
 ```
 order={
   "start_at": "2020-02-01 12:00:00+0900",
-  "creatives": [
-    {
-      "id": 2345,
-      "content": {
-        "title": "変更後のタイトル"
-      }
+  "creative": {
+    "id": 2345,
+    "content": {
+      "title": "変更後のタイトル"
     }
-  ]
+  }
 }
 ```
 
@@ -390,21 +380,19 @@ Response:
         "weight": 0.33
       }
     ],
-    "creatives": [
-      {
-        "click_url": "http://wowma.jp/item/xxxxxxxx",
-        "weight": 0.33,
-        "content": {
-          "advertiser": "(店舗名)",
-          "title": "(テキスト/訴求文言)",
-          "description": null,
-          "cta": null,
-          "image": {
-            "url": "https://image.tpocdm.com/image/xxxxxx.jpg"
-          }
+    "creative": {
+      "click_url": "http://wowma.jp/item/xxxxxxxx",
+      "weight": 0.33,
+      "content": {
+        "advertiser": "(店舗名)",
+        "title": "(テキスト/訴求文言)",
+        "description": null,
+        "cta": null,
+        "image": {
+          "url": "https://image.tpocdm.com/image/xxxxxx.jpg"
         }
       }
-    ],
+    },
     "segments": [
       {
         "id": 1234567890,
