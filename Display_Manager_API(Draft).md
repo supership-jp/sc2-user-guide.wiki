@@ -74,9 +74,9 @@ Request Body Schema:
 | \$.start_at                         | Yes      | Date String(ISO 8601) | 255    | 配信開始日                                                                                              |
 | \$.end_at                           | -        | Date String(ISO 8601) | 255    | 配信終了日                                                                                              |
 | \$.state                            | -        | Enum String           | 255    | ステータス. ACTIVE/INACTIVE から指定.INACTIVE の場合、このオーダーは配信されない.デフォルト値は ACTIVE. |
-| \$.locations                        | Yes      | Array                 | -      | ロケーションオブジェクトリスト. 配信対象とする枠の情報のリスト.                                         |
-| \$.locations[N]                     | Yes      | Object                | -      | ロケーションオブジェクト.配信対象とする枠の情報.最低 1 つは必要.                                        |
-| \$.locations[N].id                  | Yes      | Integer               | 255    | 配信対象の枠 ID.本システムで事前に発行したもの.                                                         |
+| \$.locations                        | -        | Array                 | -      | ロケーションオブジェクトリスト. 配信対象とする枠の情報のリスト.                                         |
+| \$.locations[N]                     | -        | Object                | -      | ロケーションオブジェクト.配信対象とする枠の情報.~最低 1 つは必要.~                                        |
+| \$.locations[N].id                  | -        | Integer               | 255    | 配信対象の枠 ID.本システムで事前に発行したもの.                                                         |
 | \$.locations[N].weight              | -        | Integer               | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
 | \$.creative                     | Yes      | Object                | -      | クリエイティブオブジェクト. 配信する素材.                                               |
 | \$.creative.click_url           | Yes      | Integer               | 4096   | 遷移先 URL.                                                                                             |
