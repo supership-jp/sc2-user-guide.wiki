@@ -80,7 +80,6 @@ Request Body Schema:
 | \$.locations[N].weight              | -        | Integer               | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
 | \$.creative                     | Yes      | Object                | -      | クリエイティブオブジェクト. 配信する素材.                                               |
 | \$.creative.click_url           | Yes      | Integer               | 4096   | 遷移先 URL.                                                                                             |
-| \$.creative.weight              | -        | Integer               | 10     | 本オーダーにおける当該クリエイティブの配信ウェイト.                                                     |
 | \$.creative.content             | Yes      | Object                | -      | 配信する素材の情報.                                                                                     |
 | \$.creative.content.advertiser  | -        | String                | 255    | 広告主名                                                                                                |
 | \$.creative.content.title       | -        | String                | 255    | タイトル                                                                                                |
@@ -118,7 +117,6 @@ order={
     ],
     "creative": {
       "click_url": "http://wowma.jp/item/xxxxxxxx",
-      "weight": 0.33,
       "content": {
         "advertiser": "(店舗名)",
         "title": "(テキスト/訴求文言)",
@@ -179,7 +177,6 @@ Response:
     "creative": {
       "id": 1234567890,
       "click_url": "http://wowma.jp/item/xxxxxxxx",
-      "weight": 0.33,
       "content": {
         "advertiser": "(店舗名)",
         "title": "(テキスト/訴求文言)",
@@ -253,7 +250,6 @@ Response:
     ],
     "creative": {
       "click_url": "http://wowma.jp/item/xxxxxxxx",
-      "weight": 0.33,
       "content": {
         "advertiser": "(店舗名)",
         "title": "(テキスト/訴求文言)",
@@ -304,7 +300,6 @@ Request Body Schema:
 | \$.creative                     | -        | Object                       | -      | クリエイティブオブジェクト. 配信する素材.                                               |
 | \$.creative.id                  | -        | Integer                      | 4096   | クリエイティブオブジェクトと本オーダーを紐付ける ID. オーダー登録時に返却されるものを利用する.          |
 | \$.creative.click_url           | -        | Integer                      | 4096   | 遷移先 URL.                                                                                             |
-| \$.creative.weight              | -        | Integer                      | 10     | 本オーダーにおける当該クリエイティブの配信ウェイト.                                                     |
 | \$.creative.content             | -        | Object                       | -      | 配信する素材の情報.                                                                                     |
 | \$.creative.content.advertiser  | -        | String                       | 255    | 広告主名                                                                                                |
 | \$.creative.content.title       | -        | String                       | 255    | タイトル                                                                                                |
@@ -382,7 +377,6 @@ Response:
     ],
     "creative": {
       "click_url": "http://wowma.jp/item/xxxxxxxx",
-      "weight": 0.33,
       "content": {
         "advertiser": "(店舗名)",
         "title": "(テキスト/訴求文言)",
