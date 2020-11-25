@@ -71,14 +71,6 @@ SC2 API Connect 経由で SC2 Recommend API を呼び出す場合の実装につ
 |-
 |ロケーション識別子
 
-|sc2.height
-|Yes
-|画像の縦のサイズ
-
-|sc2.width
-|Yes
-|画像の横のサイズ
-
 |====
 SC2 API Connect の配信ユニット設定および API へのリクエストパラメータにより指定可能
 
