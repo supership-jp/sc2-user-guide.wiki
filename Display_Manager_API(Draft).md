@@ -29,7 +29,7 @@ curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/s
 * 有効期限は永続
 * トークンの無効化可能
 * 権限スコープは組織単位での操作
-  * トークンを発行したユーザーの所属組織のデータに対する全ての操作が可能
+  * 発行した組織のデータに対する全ての操作が可能
 
 ### セキュリティについて
 
