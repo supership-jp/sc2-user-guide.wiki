@@ -1,0 +1,268 @@
+= SC2-DM セグメントAPI
+:TOC:
+:toclevels: 5
+
+== 概要
+
+セグメントは、ターゲティング時に使用するユーザー群となるオブジェクトです.
+
+=== ターゲティング配信用のセグメント定義
+
+==== 会員ステージ
+
+セグメント: stage
+
+[format="tsv", options="header"]
+|===
+label	value
+	
+レギュラー	1
+シルバー	2
+ゴールド	3
+プラチナ	4
+不明	0
+|===
+
+==== 年代
+
+セグメント: generation
+
+[format="tsv", options="header"]
+|===
+label	value
+	
+10代	1
+20代	2
+30代	3
+40代	4
+50代	5
+60歳以上	6
+上記以外	0
+|===
+
+==== 性別
+
+セグメント: gender
+
+[format="tsv", options="header"]
+|===
+label	value
+	
+男性	1
+女性	2
+不明	0
+|===
+
+==== 誕生月
+
+セグメント: birthday_month
+
+[format="tsv", options="header"]
+|===
+label	value
+	
+1月	1
+2月	2
+3月	3
+4月	4
+5月	5
+6月	6
+7月	7
+8月	8
+9月	9
+10月	10
+11月	11
+12月	12
+不明	0
+|===
+
+==== スマプレフラグ
+
+セグメント: smapure
+
+[format="tsv", options="header"]
+|===
+label	value
+	
+未入会/退会	1
+入会済み	2
+携帯/auid紐付未/取得失敗/その他	0
+|===
+
+==== 都道府県(47都道府県）
+
+セグメント: prefecture
+
+[format="tsv", options="header"]
+|===
+label	value
+	
+北海道	1
+青森県	2
+岩手県	3
+宮城県	4
+秋田県	5
+山形県	6
+福島県	7
+茨城県	8
+栃木県	9
+群馬県	10
+埼玉県	11
+千葉県	12
+東京都	13
+神奈川県	14
+新潟県	15
+富山県	16
+石川県	17
+福井県	18
+山梨県	19
+長野県	20
+岐阜県	21
+静岡県	22
+愛知県	23
+三重県	24
+滋賀県	25
+京都府	26
+大阪府	27
+兵庫県	28
+奈良県	29
+和歌山県	30
+鳥取県	31
+島根県	32
+岡山県	33
+広島県	34
+山口県	35
+徳島県	36
+香川県	37
+愛媛県	38
+高知県	39
+福岡県	40
+佐賀県	41
+長崎県	42
+熊本県	43
+大分県	44
+宮崎県	45
+鹿児島県	46
+沖縄県	47
+不明	0
+|===
+
+==== 入会期間
+
+セグメント: period
+
+[format="tsv", options="header"]
+|===
+label	value
+
+１ヶ月以内	1
+２ヶ月以内	2
+３ヶ月以内	3
+４ヶ月以内	4
+５ヶ月以内	5
+６ヶ月以内	6
+1年以内	7
+2年以内	8
+３年以内	9
+4年以内	11
+5年以上	12
+不明	0
+|===
+
+== 一覧
+
+.リクエスト例
+[source,bash]
+----
+curl -H "Authorization: token ${DM-ACCESS-TOKEN}" https://dm.tpocdm.com/order-api/segments
+----
+
+[NOTE]
+====
+リクエストするためには、link:https://github.com/supership-jp/sc2-user-guide/wiki/Display_Manager_API(Draft)#%E8%AA%8D%E8%A8%BC[認証] に記載されているアクセストークンが必要となる.
+====
+
+=== レスポンス
+
+.例
+[source, json]
+----
+{
+  "segments": [
+    {
+      "id": 1,
+      "name": "stage",
+      "description": "会員ステージ",
+      "values": [
+        {
+          "id": 1,
+          "label": "レギュラー",
+          "value": 1
+        },
+        {
+          "id": 2,
+          "label": "シルバー",
+          "value": 2
+        },
+        {
+          "id": 3,
+          "label": "ゴールド",
+          "value": 3
+        },
+        {
+          "id": 4,
+          "label": "プラチナ",
+          "value": 4
+        },
+        {
+          "id": 5,
+          "label": "不明",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "generation",
+      "description": "年代",
+      "values": [
+        {
+          "id": 6,
+          "label": "10代",
+          "value": 1
+        },
+        {
+          "id": 7,
+          "label": "20代",
+          "value": 2
+        },
+        {
+          "id": 8,
+          "label": "30代",
+          "value": 3
+        },
+        {
+          "id": 9,
+          "label": "40代",
+          "value": 4
+        },
+        {
+          "id": 10,
+          "label": "50代",
+          "value": 5
+        },
+        {
+          "id": 11,
+          "label": "60歳以上",
+          "value": 6
+        },
+        {
+          "id": 12,
+          "label": "上記以外",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}
+----
