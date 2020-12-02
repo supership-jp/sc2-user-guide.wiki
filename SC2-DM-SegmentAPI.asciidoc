@@ -184,7 +184,17 @@ curl -H "Authorization: token ${DM-ACCESS-TOKEN}" https://dm.tpocdm.com/order-a
 
 === レスポンス
 
-.例
+|===
+|Status Code | 状態
+
+|200
+|segmentsに1以上データがある
+
+|204
+|segmentsがない
+|===
+
+.例（200）
 [source, json]
 ----
 {
@@ -264,5 +274,13 @@ curl -H "Authorization: token ${DM-ACCESS-TOKEN}" https://dm.tpocdm.com/order-a
       ]
     }
   ]
+}
+----
+
+.例（204）
+[source, json]
+----
+{
+  "segments": []
 }
 ----
