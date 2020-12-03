@@ -3,8 +3,6 @@
 こちらでは、SC2 API Connect 経由で SC2 Display Manager API を呼び出す場合の実装について説明します。
 また、SC2 API Connect 経由で SC2 Display Manager API を呼び出す場合の仕様に関しては、[配信APIリファレンス](https://d33kh29z048fix.cloudfront.net/ad/index.html)をご確認ください。
 
-また、SC2 API Connect 経由で SC2 Display Manager API を呼び出す場合の仕様に関しては、下記ページをご確認ください。
-https://d33kh29z048fix.cloudfront.net/ad/index.html
 
 ## テスト環境用設定
 
