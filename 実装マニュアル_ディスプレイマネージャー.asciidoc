@@ -15,9 +15,6 @@ https://d33kh29z048fix.cloudfront.net/ad/index.html
 | di   | 別途用意                      |
 | org  | testOrg                       |
 
-
-
-
 == SC2 Display Manager の利用方法
 
 .共通パラメータ
