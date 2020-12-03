@@ -17,8 +17,7 @@ https://d33kh29z048fix.cloudfront.net/ad/index.html
 
 == SC2 Display Manager の利用方法
 
-.共通パラメータ
-[options="header"]
+.共通パラメータ[options="header"]
 |====
 
 | パラメータ名 | 必須 | 概要
