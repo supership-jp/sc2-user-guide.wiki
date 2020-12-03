@@ -1,17 +1,14 @@
-= 実装マニュアル_ディスプレイマネージャー(Draft)
-:TOC:
+# 実装マニュアル - Display Manager配信（テスト環境）
 
-== 概要
 こちらでは、SC2 API Connect 経由で SC2 Display Manager API を呼び出す場合の実装について説明します。
 また、SC2 API Connect 経由で SC2 Display Manager API を呼び出す場合の仕様に関しては、下記ページをご確認ください。
 https://d33kh29z048fix.cloudfront.net/ad/index.html
 
-=== テスト環境用設定
+## テスト環境用設定
 
-
+テスト環境用にプリセットされている設定内容は下記の通りです。
 .2020/11/24時点
-[options="header"]
-|====
+
 
 | 項目| 値
 
