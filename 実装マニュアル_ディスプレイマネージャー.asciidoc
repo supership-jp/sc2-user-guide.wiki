@@ -11,7 +11,7 @@ https://d33kh29z048fix.cloudfront.net/ad/index.html
 
 | 項目 | 値                            |
 | ---- | ----------------------------- |
-| URL  | https://api.tpocdm.de/ad-api/v1/ |
+| URL  | https://api.tpocdm.de/ad-api/v1/|
 | di   | 別途用意                      |
 | org  | testOrg                       |
 
