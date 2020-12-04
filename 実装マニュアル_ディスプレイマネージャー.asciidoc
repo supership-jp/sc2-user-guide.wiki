@@ -36,7 +36,7 @@ https://d33kh29z048fix.cloudfront.net/ad/index.html
 
 |ad_type
 |Yes
-|広告タイプ（固定値: ad_type=product）
+|広告タイプ（固定値: ad_type=banner）
 
 |mid
 |Yes
@@ -66,7 +66,7 @@ SC2 API Connect の配信ユニット設定および API へのリクエスト�
 
 .リクエスト
 ----
-curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=testOrg&ad_type=bannert&mid=0123456789"
+curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=testOrg&ad_type=banner&mid=0123456789"
 ----
 
 .レスポンス
