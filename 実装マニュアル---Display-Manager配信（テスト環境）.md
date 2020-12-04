@@ -42,7 +42,7 @@ SC2 API Connect の配信ユニット設定および APIへのリクエストパ
 
 リクエスト例:
 ```
-curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=testOrg&ad_type=bannert&mid=0123456789"
+curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=testOrg&ad_type=banner&mid=0123456789"
 ```
 
 レスポンス例:
