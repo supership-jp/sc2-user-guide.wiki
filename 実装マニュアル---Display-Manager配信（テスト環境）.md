@@ -31,7 +31,7 @@ SC2 Display Manager APIで利用する共通のパラメータは下記のとお
 |ad_num|-|取得したい商品件数 +最大20件|
 
 
-###SC2 Display Managerのパラメータ
+SC2 Display Managerのパラメータ
 SC2 API Connect の配信ユニット設定および APIへのリクエストパラメータに設定することにより、
 ロケーションの指定ができます。
 | パラメータ名 | 必須 | 概要|
