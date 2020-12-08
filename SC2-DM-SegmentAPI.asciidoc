@@ -194,6 +194,64 @@ curl -H "Authorization: token ${DM-ACCESS-TOKEN}" https://dm.tpocdm.com/order-a
 |segmentsがない
 |===
 
+.レスポンスJSONの説明
+|===
+|path | required| type | length | Description
+
+|$.segments[X]
+|yes
+|array
+|0..N
+|セグメントオブジェクトの配列
+
+|$.segments[X].id
+|yes
+|number
+|1..Number.MAX_SAFE_INTEGER
+|セグメントID
+
+|$.segments[X].name
+|yes
+|string
+|255
+|セグメントのプロパティ名
+
+|$.segments[X].description
+|yes
+|string
+|255
+|セグメントの説明 +
+画面で表示するなどで使う想定
+
+|$.segments[X].attrs[X]
+|yes
+|array
+|1..N
+|セグメントの値オブジェクトの配列
+
+|$.segments[X].attrs[X].id
+|yes
+|number
+|1..Number.MAX_SAFE_INTEGER
+|値オブジェクトID
+
+|$.segments[X].attrs[X].description
+|yes
+|string
+|255
+|値オブジェクトの説明 +
+画面で表示するなどで使う想定
+
+|$.segments[X].attrs[X].value
+|yes
+|number
+|1..Number.MAX_SAFE_INTEGER
+|値
+
+
+|===
+* typeは link:http://json-schema.org/understanding-json-schema/reference/type.html[JSON Schema] 準拠で記述
+
 .例（200）
 [source, json]
 ----
@@ -203,30 +261,30 @@ curl -H "Authorization: token ${DM-ACCESS-TOKEN}" https://dm.tpocdm.com/order-a
       "id": 1,
       "name": "stage",
       "description": "会員ステージ",
-      "values": [
+      "attrs": [
         {
           "id": 1,
-          "label": "レギュラー",
+          "description": "レギュラー",
           "value": 1
         },
         {
           "id": 2,
-          "label": "シルバー",
+          "description": "シルバー",
           "value": 2
         },
         {
           "id": 3,
-          "label": "ゴールド",
+          "description": "ゴールド",
           "value": 3
         },
         {
           "id": 4,
-          "label": "プラチナ",
+          "description": "プラチナ",
           "value": 4
         },
         {
           "id": 5,
-          "label": "不明",
+          "description": "不明",
           "value": 0
         }
       ]
@@ -238,37 +296,37 @@ curl -H "Authorization: token ${DM-ACCESS-TOKEN}" https://dm.tpocdm.com/order-a
       "values": [
         {
           "id": 6,
-          "label": "10代",
+          "description": "10代",
           "value": 1
         },
         {
           "id": 7,
-          "label": "20代",
+          "description": "20代",
           "value": 2
         },
         {
           "id": 8,
-          "label": "30代",
+          "description": "30代",
           "value": 3
         },
         {
           "id": 9,
-          "label": "40代",
+          "description": "40代",
           "value": 4
         },
         {
           "id": 10,
-          "label": "50代",
+          "description": "50代",
           "value": 5
         },
         {
           "id": 11,
-          "label": "60歳以上",
+          "description": "60歳以上",
           "value": 6
         },
         {
           "id": 12,
-          "label": "上記以外",
+          "description": "上記以外",
           "value": 0
         }
       ]
