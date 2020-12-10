@@ -40,21 +40,19 @@ curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/s
   * 万が一トークンが流出・悪用された場合は無効化と再発行で対応してください
 
 
-### 認証トークンの発行方法
+### 認証トークン
 
-SC2 IDMのコンソールから取得します。
+運用を考慮してSS側で作成の上、お知らせします。
 
 有効期限が永続で、リフレッシュも不要なため、基本的に一度発行したら変更する必要はありません。
 
-該当の画面はリリースが完了し次第、ご連絡いたします。
 
 ### 認証トークンの無効化方法
 
-SC2 IDMのコンソールから無効化します。
+運用を考慮してSS側で対応するので、無効化が必要な場合はご連絡ください。
 
-有効期限が永続で、リフレッシュも不要なため、有事の際にご利用ください。
+有効期限が永続で、リフレッシュも不要なため、有事の際にご利用いただく想定です。
 
-該当の画面はリリースが完了し次第、ご連絡いたします。
 
 ## 入稿 API(Ad Serving API)
 
@@ -64,44 +62,10 @@ SC2 IDMのコンソールから無効化します。
 
 セグメントは、ターゲティング時に使用するユーザー群となるオブジェクトです.
 
-#### セグメント(一覧)
+[こちら](https://github.com/supership-jp/sc2-user-guide/wiki/SC2-DM-SegmentAPI)の仕様をご参照ください.
 
-Method: `GET`
-Path: `https://dm.tpocdm.com/order-api/segments`
-
-Response:
-
-| Response Code | Response Body |
-| ------------- | ------------- |
-| 200           | OK            |
-
-#### Sample Response(OK)
-
-```json
-{
-  "segments": [
-    {
-      "id": 1234567890,
-      "name": "gender",
-      "description": "性別",
-      "attrs": [
-        {
-          "id": 2345678901,
-          "name": "Male",
-          "description": "男性",
-          "value": "M"
-        },
-        {
-          "id": 3456789012,
-          "name": "Female",
-          "description": "女性",
-          "value": "F"
-        }
-      ]
-    }
-  ]
-}
-```
+* [セグメントの仕様](https://github.com/supership-jp/sc2-user-guide/wiki/SC2-DM-SegmentAPI#%E3%82%BF%E3%83%BC%E3%82%B2%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E9%85%8D%E4%BF%A1%E7%94%A8%E3%81%AE%E3%82%BB%E3%82%B0%E3%83%A1%E3%83%B3%E3%83%88%E5%AE%9A%E7%BE%A9)
+* [一覧取得API](https://github.com/supership-jp/sc2-user-guide/wiki/SC2-DM-SegmentAPI#%E4%B8%80%E8%A6%A7)
 
 ### オーダー API
 
@@ -138,7 +102,7 @@ Request Body Schema:
 | \$.segments[N]                      | -        | Object                | -      | セグメントオブジェクト.ターゲティング対象とするセグメントの情報.                                        |
 | \$.segments[N].segment_id           | -        | Integer               | 255    | 配信対象のセグメント ID.                                                                                |
 | \$.segments[N].attr_id              | -        | Integer               | 10     | 配信対象の属性 ID .                                                                                     |
-| image                               | Yes      | image/(jpg\|png\|gif) | 100MB  | 画像                                                                                                    |
+| image                               | Yes      | image/(jpg\|jpeg\|png\|gif) | 100MB  | 画像                                                                                                    |
 
 Sample:
 
@@ -175,12 +139,12 @@ order={
     },
     "segments": [
         {
-            "segment_id": "gender",
-            "attr_id": "M"
+            "segment_id": 1,
+            "attr_id": 1
         },
         {
-            "segment_id": "age",
-            "attr_id": "1"
+            "segment_id": 2,
+            "attr_id": 7
         }
     ]
 }
@@ -236,13 +200,13 @@ Response:
     "segments": [
       {
         "id": 1234567890,
-        "segment_id": "gender",
-        "attr_id": "M"
+        "segment_id": 1,
+        "attr_id": 1
       },
       {
         "id": 1234567890,
-        "segment_id": "age",
-        "attr_id": "1"
+        "segment_id": 2,
+        "attr_id": 7
       }
     ]
   }
@@ -312,13 +276,13 @@ Response:
     "segments": [
       {
         "id": 1234567890,
-        "segment_id": "gender",
-        "attr_id": "M"
+        "segment_id": 1,
+        "attr_id": 1
       },
       {
         "id": 1234567890,
-        "segment_id": "age",
-        "attr_id": "1"
+        "segment_id": 2,
+        "attr_id": 7
       }
     ]
   }
@@ -358,7 +322,7 @@ Request Body Schema:
 | \$.segments[N]                      | -        | Object                       | -      | セグメントオブジェクト.ターゲティング対象とするセグメントの情報.                                        |
 | \$.segments[N].segment_id           | -        | Integer                      | 255    | 配信対象のセグメント ID.                                                                                |
 | \$.segments[N].attr_id              | -        | Integer                      | 10     | 配信対象の属性 ID .                                                                                     |
-| image                               | -        | Binary image/(jpg\|png\|gif) | 100MB  | 画像                                                                                                    |
+| image                               | -        | Binary image/(jpg\|jpeg\|png\|gif) | 100MB  | 画像                                                                                                    |
 
 Sample Requests:
 
@@ -439,13 +403,13 @@ Response:
     "segments": [
       {
         "id": 1234567890,
-        "segment_id": "gender",
-        "attr_id": "M"
+        "segment_id": 1,
+        "attr_id": 1
       },
       {
         "id": 1234567890,
-        "segment_id": "age",
-        "attr_id": "1"
+        "segment_id": 2,
+        "attr_id": 7
       }
     ]
   }
@@ -461,136 +425,3 @@ Response:
   }
 }
 ```
-
-## セグメントファイル I/F
-
-ターゲティング配信に用いるユーザーセグメントデータは、所定の形式でファイルを配置頂くことで連携が可能です.
-連携が必要なファイルは下記の 2 種類です.
-
-- セグメントマスタ
-- ユーザーリスト
-
-### セグメントマスタ
-
-セグメントマスタは、全てのセグメントを網羅したデータです.
-例として性別および年代でのターゲティングを行う場合、セグメントマスタは下記のようになります.
-
-| Path                    | Required | Type   | Length | Description            |
-| ----------------------- | -------- | ------ | ------ | ---------------------- |
-| \$.origin_id            | Yes      | String | 255    | 任意のユニーク ID      |
-| \$.description          | -        | String | 255    | 任意の説明文           |
-| \$.attrs                | Yes      | Array  | -      | 任意の属性リスト       |
-| \$.attrs[N]             | Yes      | Object | -      | 任意の属性オブジェクト |
-| \$.attrs[N].origin_id   | Yes      | String | 255    | 属性ごとにユニーク ID  |
-| \$.attrs[N].description | -        | String | 255    | 属性ごとの説明文       |
-
-```json
-{
-  "origin_id": "gender",
-  "description": "性別",
-  "attrs": [
-    {
-      "origin_id": "M",
-      "description": "男性"
-    },
-    {
-      "origin_id": "F",
-      "description": "女性"
-    }
-  ]
-}
-{
-  "origin_id": "age",
-  "description": "年代",
-  "attrs": [
-    {
-      "origin_id": "1",
-      "description": "10代"
-    },
-    {
-      "origin_id": "2",
-      "description": "20代",
-    },
-    {
-      "origin_id": "3",
-      "description": "30代",
-    }
-  ]
-}
-```
-
-実際には 1 行につき 1 つの json オブジェクトとなる必要があります.
-ファイルの制約は下記のとおりです.
-
-- \$.origin_id は全レコード（ファイル全体）につきユニークである必要があります.
-- \$.attrs.origin_id は、1 レコード（行）ごとにユニークである必要があります.
-- 全ての値は文字列型です. 例えば\$.attrs.origin_id に配列をセットするなどはできません.
-
-### ユーザーリスト
-
-ユーザーリストは、あるユーザー ID に対してセグメントを付与するための情報です.
-例として 2 つのユーザー ID へ性別および年代を設定する場合、下記のようになります.
-
-```json
-{
-  "id": "1111",
-  "id_type": "mid",
-  "attrs": [
-    {
-      "segment_id": "gender",
-      "attr_id": "M"
-    },
-    {
-      "segment_id": "age",
-      "attr_id": "2"
-    },
-  ]
-}
-{
-  "id": "2222",
-  "id_type": "mid",
-  "attrs": [
-    {
-      "segment_id": "gender",
-      "attr_id": "F"
-    },
-    {
-      "segment_id": "age",
-      "attr_id": "1"
-    },
-  ]
-}
-```
-
-実際には 1 行につき 1 つの json オブジェクトとなる必要があります.
-このとき、設定内容は下記のとおりです.
-
-- ユーザー ID: 1111 は 20 代男性
-- ユーザー ID: 2222 は 10 代女性
-
-`id_type` は下記から選択します. 基本的には `mid` を利用します.
-
-- `mid`: 任意の ID（ハッシュ化した会員 ID 等）
-- `idfa`: iOS の IDFA
-- `anid`: Google Advertising ID
-- `3pc`: 3rd party cookie を用いた任意の ID
-
-ファイルの制約は下記のとおりです.
-
-- \$.mid は全レコード（ファイル全体）につきユニークである必要があります.同一の mid が 2 つ存在する場合, より後のものが採用されます.
-- \$.attrs.segment_id は 1 レコード（行）ごとにユニークである必要があります.同一の \$.attrs.segment_id が 2 つ存在する場合, より後のものが採用されます.
-
-### ファイルの配置方法
-
-ファイルの格納先は下記のとおりです.
-json ファイルは gzip 圧縮してください.
-アクセス情報は別途ご連絡します.
-
-```
-s3://[未定]/[アカウントごとに固有のID]/[日付]/[任意の文字列].json.gz
-```
-
-### 取り込み方法
-
-S3 の PUT event を検知して、ファイルが配置された直後に取り込み処理が開始されます.
-ファイルサイズにより、取り込み開始から 1-3 時間後に配信に適用される前提で設計されています.
