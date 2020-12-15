@@ -28,16 +28,6 @@ SC2 Display Manager APIで利用する共通のパラメータは下記のとお
 |org|Yes|本システムが発行する 利用契約ごとの ID|
 |ad_type|Yes|広告タイプ（固定値: ad_type=product）|
 |mid|Yes|ユーザー識別子(ex: mid=b8hpcg8hv3amvi9dol0g)|
-|ad_num|-|取得したい商品件数 +最大20件|
-
-
-SC2 Display Managerのパラメータ
-SC2 API Connect の配信ユニット設定および APIへのリクエストパラメータに設定することにより、
-ロケーションの指定ができます。
-| パラメータ名 | 必須 | 概要|
-| ---- |---- |------|
-|sc2dm.loc_id|-|ロケーション識別子|
-
 
 
 リクエスト例:
