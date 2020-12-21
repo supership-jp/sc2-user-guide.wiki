@@ -24,6 +24,7 @@ SC2上でsc2dm.loc_idとdiの設定を行う。
 
 ## 設定の流れ
 ・新規ロケーションの作成から設定の流れ
+
 ①新しい枠の情報( display_id(表示用ID))をスプレッドシートに記載
 
 ②supershipにてdisplay_idごとにsc2dm.loc_idの発行(スプレッドシートにもsc2dm.loc_idを記載)
