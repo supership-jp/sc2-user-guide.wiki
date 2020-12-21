@@ -14,22 +14,22 @@
 | 項目 | 内容                           |
 | ---- | ----------------------------- |
 | display_id(表示用ID) |入稿画面側の案件管理ID|
-| sc2dm.loc_id   | SC2上でロケーションを指定する為に利用するID                      |
+| loc_id   | SC2上でロケーションを指定する為に利用するID                      |
 | di | SC2上で広告ユニット別(API別)に発行されるID                      |
 
 # SC2DM設定の設定方法
 ## 基本的な流れ
 Wowadで設定したロケーションに対して、スプレッドシート上の情報を参考に
-SC2上でsc2dm.loc_idとdiの設定を行う。
+SC2上でloc_idとdiの設定を行う。
 
 ## 設定の流れ
 ・新規ロケーションの作成から設定の流れ
 
 ①新しい枠の情報( display_id(表示用ID))をスプレッドシートに記載
 
-②supershipにてdisplay_idごとにsc2dm.loc_idの発行(スプレッドシートにもsc2dm.loc_idを記載)
+②supershipにてdisplay_idごとにloc_idの発行(スプレッドシートにもloc_idを記載)
 
-③入稿画面側でwowad側で発行されたsc2dm.loc_idをlocations.idとして渡せるようにする
+③入稿画面側でwowad側で発行されたloc_idをlocations.idとして渡せるようにする
 
 ④入稿画面で設定を行う
 
@@ -39,7 +39,7 @@ SC2上でsc2dm.loc_idとdiの設定を行う。
 
 ### SC2上でDisplay Manager配信設定を行う際の注意点
 配信ユニット作成時に、配信システムでSC2　Display Manager(仮)を選択し、
-配信対象となる枠のsc2dm.loc_idを設定する。
+配信対象となる枠のloc_idを設定する。
 広告ユニットと配信セットの設定はマニュアル通り。
 ※広告タイプについては、フリー型とする予定
 
