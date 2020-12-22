@@ -173,17 +173,17 @@ Response:
     "locations": [
       {
         "id": "xxxxxxxx",
-        "location_id": 1234567890,
+        "location_id": 1234567890, <- DMで発行
         "weight": 0.33
       },
       {
         "id": "xxxxxxxx",
-        "location_id": 2345678901,
+        "location_id": 2345678901, <- DMで発行
         "weight": 0.33
       },
       {
         "id": "xxxxxxxx",
-        "location_id": 3456789012,
+        "location_id": 3456789012, <- DMで発行
         "weight": 0.33
       }
     ],
