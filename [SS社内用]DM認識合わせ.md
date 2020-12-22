@@ -307,7 +307,7 @@ Request Body Schema:
 | \$.state                            | -        | Enum String                  | 255    | ステータス. ACTIVE/INACTIVE から指定.INACTIVE の場合、このオーダーは配信されない.デフォルト値は ACTIVE. |
 | \$.locations                        | -        | Array                        | -      | ロケーションオブジェクトリスト. 配信対象とする枠の情報のリスト.                                         |
 | \$.locations[N]                     | -        | Object                       | -      | ロケーションオブジェクト.配信対象とする枠の情報.                                        |
-| \$.locations[N].id                  | -        |String                      | 255    | wowma広告の表示用ID.配信対象の枠を示す.                                       |
+| \$.locations[N].id                  | -        | String                      | 255    | wowma広告の表示用ID.配信対象の枠を示す.                                       |
 | \$.locations[N].location_id         | -        | Integer                      | 255    | 配信対象の枠と本オーダーを紐付ける情報の ID.登録時に返却される.                                                        |
 | \$.locations[N].weight              | -        | Integer                      | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
 | \$.creative                     | -        | Object                       | -      | クリエイティブオブジェクト. 配信する素材.                                               |
