@@ -81,15 +81,15 @@ Request Body Schema:
 | Path                                | Required | Type                  | Length | Description                                                                                             |
 | ----------------------------------- | -------- | --------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
 | order                               | Yes      | application/json      |        | オーダーオブジェクト                                                                                    |
-| \$.origin_id                        | -        | String                | 255    | 任意の ユニーク ID                                                                                      |
+| \$.origin_id                        | -        | String                | 255    | wowma広告管理のマスターID                                                                                      |
 | \$.name                             | -        | String                | 255    | 任意の名称                                                                                              |
 | \$.description                      | -        | String                | 255    | 任意の説明文                                                                                            |
 | \$.start_at                         | Yes      | Date String(ISO 8601) | 255    | 配信開始日                                                                                              |
 | \$.end_at                           | -        | Date String(ISO 8601) | 255    | 配信終了日                                                                                              |
 | \$.state                            | -        | Enum String           | 255    | ステータス. ACTIVE/INACTIVE から指定.INACTIVE の場合、このオーダーは配信されない.デフォルト値は ACTIVE. |
 | \$.locations                        | -        | Array                 | -      | ロケーションオブジェクトリスト. 配信対象とする枠の情報のリスト.                                         |
-| \$.locations[N]                     | -        | Object                | -      | ロケーションオブジェクト.配信対象とする枠の情報.~最低 1 つは必要.~                                        |
-| \$.locations[N].id                  | -        | Integer               | 255    | 配信対象の枠 ID.本システムで事前に発行したもの.                                                         |
+| \$.locations[N]                     | -        | Object                | -      | ロケーションオブジェクト.配信対象とする枠の情報.                                        |
+| \$.locations[N].id                  | -        | String               | 255    | wowma広告の表示用ID.配信対象の枠を示す.                                                |
 | \$.locations[N].weight              | -        | Integer               | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
 | \$.creative                     | Yes      | Object                | -      | クリエイティブオブジェクト. 配信する素材.                                               |
 | \$.creative.click_url           | Yes      | Integer               | 4096   | 遷移先 URL.                                                                                             |
@@ -172,18 +172,18 @@ Response:
     "state": "ACTIVE",
     "locations": [
       {
-        "id": 1234567890,
-        "location_id": "xxxxxxxx",
+        "id": "xxxxxxxx",
+        "location_id": 1234567890, <- DMで発行
         "weight": 0.33
       },
       {
-        "id": 2345678901,
-        "location_id": "xxxxxxxx",
+        "id": "xxxxxxxx",
+        "location_id": 2345678901, <- DMで発行
         "weight": 0.33
       },
       {
-        "id": 3456789012,
-        "location_id": "xxxxxxxx",
+        "id": "xxxxxxxx",
+        "location_id": 3456789012, <- DMで発行
         "weight": 0.33
       }
     ],
@@ -299,16 +299,16 @@ Request Body Schema:
 | Path                                | Required | Type                         | Length | Description                                                                                             |
 | ----------------------------------- | -------- | ---------------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
 | order                               | Yes      | application/json             |        | オーダーオブジェクト                                                                                    |
-| \$.origin_id                        | -        | String                       | 255    | 任意の ユニーク ID                                                                                      |
+| \$.origin_id                        | -        | String                       | 255    | wowma広告管理のマスターID                                                                                     |
 | \$.name                             | -        | String                       | 255    | 任意の名称                                                                                              |
 | \$.description                      | -        | String                       | 255    | 任意の説明文                                                                                            |
 | \$.start_at                         | -        | Date String(ISO 8601)        | 255    | 配信開始日                                                                                              |
 | \$.end_at                           | -        | Date String(ISO 8601)        | 255    | 配信終了日                                                                                              |
 | \$.state                            | -        | Enum String                  | 255    | ステータス. ACTIVE/INACTIVE から指定.INACTIVE の場合、このオーダーは配信されない.デフォルト値は ACTIVE. |
 | \$.locations                        | -        | Array                        | -      | ロケーションオブジェクトリスト. 配信対象とする枠の情報のリスト.                                         |
-| \$.locations[N]                     | -        | Object                       | -      | ロケーションオブジェクト.配信対象とする枠の情報.最低 1 つは必要.                                        |
-| \$.locations[N].id                  | -        | Integer                      | 255    | 配信対象の枠と本オーダーを紐付ける情報の ID.登録時に返却される.                                         |
-| \$.locations[N].location_id         | -        | Integer                      | 255    | 配信対象の枠 ID.本システムで事前に発行したもの.                                                         |
+| \$.locations[N]                     | -        | Object                       | -      | ロケーションオブジェクト.配信対象とする枠の情報.                                        |
+| \$.locations[N].id                  | -        | String                      | 255    | wowma広告の表示用ID.配信対象の枠を示す.                                       |
+| \$.locations[N].location_id         | -        | Integer                      | 255    | 配信対象の枠と本オーダーを紐付ける情報の ID.登録時に返却される.                                                        |
 | \$.locations[N].weight              | -        | Integer                      | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
 | \$.creative                     | -        | Object                       | -      | クリエイティブオブジェクト. 配信する素材.                                               |
 | \$.creative.id                  | -        | Integer                      | 4096   | クリエイティブオブジェクトと本オーダーを紐付ける ID. オーダー登録時に返却されるものを利用する.          |
