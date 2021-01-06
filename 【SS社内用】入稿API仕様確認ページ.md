@@ -20,7 +20,7 @@ Authorization: token DM-ACCESS-TOKEN
 ```
 
 curlの例
-```
+```shell
 curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/segments
 ```
 
@@ -225,7 +225,7 @@ Response:
 
 #### curlの例
 
-```
+```shell
 curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://dm.tpocdm.com/order-api/orders" -H  "accept: */*" -H  "Content-Type: multipart/form-data" -F "order={
   "origin_id": "test",
   "name": "test_order",
@@ -331,7 +331,7 @@ Response:
 ```
 
 #### curlの例
-```
+```shell
 curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/orders/{ID}
 ```
 
