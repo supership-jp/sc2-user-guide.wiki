@@ -223,6 +223,44 @@ Response:
 }
 ```
 
+#### curlの例
+
+```
+curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://dm.tpocdm.com/order-api/orders" -H  "accept: */*" -H  "Content-Type: multipart/form-data" -F "order={
+  "origin_id": "test",
+  "name": "test_order",
+  "description": "test_description",
+  "start_at": "2020-01-01T00:00:00.000Z",
+  "end_at": "2020-01-01T00:00:00.000Z",
+  "state": "INACTIVE",
+  "locations": [
+    {
+      "origin_id": "origin_id1",
+      "weight": 1
+    },
+    {
+      "origin_id": "origin_id2",
+      "weight": 2
+    }
+  ],
+  "creative": {
+    "click_url": "http://example.com",
+    "content": {
+      "advertiser": "organization",
+      "title": "test_title",
+      "description": "test_description",
+      "cta": "test_cta"
+    }
+  },
+  "segments": [
+    {
+      "segment_id": 1,
+      "attr_id": 1
+    }
+  ]
+}" -F "image=@test.png;type=image/png"
+```
+
 #### オーダー(取得)
 
 Method: `GET`
@@ -292,6 +330,11 @@ Response:
 }
 ```
 
+#### curlの例
+```
+curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/orders/{ID}
+```
+
 #### オーダー(編集)
 
 Method: `PUT`
@@ -302,7 +345,7 @@ Request Body Schema:
 | Path                                | Required | Type                         | Length | Description                                                                                             |
 | ----------------------------------- | -------- | ---------------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
 | order                               | Yes      | application/json             |        | オーダーオブジェクト                                                                                    |
-| \$.origin_id                        | -        | String                       | 255    | wowma広告管理のマスターID                                                                                     |
+| \$.origin_id                        | -        | String                       | 255    | wowma広告プロモID                                                                                     |
 | \$.name                             | -        | String                       | 255    | 任意の名称                                                                                              |
 | \$.description                      | -        | String                       | 255    | 任意の説明文                                                                                            |
 | \$.start_at                         | -        | Date String(ISO 8601)        | 255    | 配信開始日                                                                                              |
