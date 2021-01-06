@@ -1,11 +1,11 @@
 # SC2 Display Manager API 仕様(Draft)
 
-このドキュメントは SC2 Display Manager API 仕様案です。
-SC2 Display Manager API は、3 つの API と 2 つのファイル I/F で構成されています。
+このドキュメントは SC2 Display Manager API 仕様案です.  
+SC2 Display Manager API は、以下の機能を持っています.
 
 - 入稿 API(Order API)
 - 配信 API(Delivery API)
-- セグメントファイル I/F(Segment File Interfaces)
+- セグメント API(Segment API)
 
 ## 認証
 
@@ -20,7 +20,7 @@ Authorization: token DM-ACCESS-TOKEN
 ```
 
 curlの例
-```
+```shell
 curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/segments
 ```
 
@@ -81,7 +81,7 @@ Request Body Schema:
 | Path                                | Required | Type                  | Length | Description                                                                                             |
 | ----------------------------------- | -------- | --------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
 | order                               | Yes      | application/json      |        | オーダーオブジェクト                                                                                    |
-| \$.origin_id                        | -        | String                | 255    | wowma広告管理のマスターID                                                                                      |
+| \$.origin_id                        | -        | String                | 255    | wowma広告プロモID                                                                                      |
 | \$.name                             | -        | String                | 255    | 任意の名称                                                                                              |
 | \$.description                      | -        | String                | 255    | 任意の説明文                                                                                            |
 | \$.start_at                         | Yes      | Date String(ISO 8601) | 255    | 配信開始日                                                                                              |
@@ -89,7 +89,7 @@ Request Body Schema:
 | \$.state                            | -        | Enum String           | 255    | ステータス. ACTIVE/INACTIVE から指定.INACTIVE の場合、このオーダーは配信されない.デフォルト値は ACTIVE. |
 | \$.locations                        | -        | Array                 | -      | ロケーションオブジェクトリスト. 配信対象とする枠の情報のリスト.                                         |
 | \$.locations[N]                     | -        | Object                | -      | ロケーションオブジェクト.配信対象とする枠の情報.                                        |
-| \$.locations[N].id                  | -        | String               | 255    | wowma広告の表示用ID.配信対象の枠を示す.                                                |
+| \$.locations[N].origin_id                  | -        | String               | 255    | wowma広告の表示用ID.配信対象の枠を示す.                                                |
 | \$.locations[N].weight              | -        | Integer               | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
 | \$.creative                     | Yes      | Object                | -      | クリエイティブオブジェクト. 配信する素材.                                               |
 | \$.creative.click_url           | Yes      | Integer               | 4096   | 遷移先 URL.                                                                                             |
@@ -116,15 +116,15 @@ order={
     "state": "ACTIVE",
     "locations": [
         {
-            "id": "xxxxxxxx",
+            "origin_id": "xxxxxxxx",
             "weight": 0.33
         },
         {
-            "id": "xxxxxxxx",
+            "origin_id": "xxxxxxxx",
             "weight": 0.33
         },
         {
-            "id": "xxxxxxxx",
+            "origin_id": "xxxxxxxx",
             "weight": 0.33
         }
     ],
@@ -172,18 +172,18 @@ Response:
     "state": "ACTIVE",
     "locations": [
       {
-        "id": "xxxxxxxx",
-        "location_id": 1234567890, <- DMで発行
+        "id": 1234567890, <- DMで発行
+        "origin_id": "xxxxxxxx",
         "weight": 0.33
       },
       {
-        "id": "xxxxxxxx",
-        "location_id": 2345678901, <- DMで発行
+        "id": 2345678901, <- DMで発行
+        "origin_id": "xxxxxxxx",
         "weight": 0.33
       },
       {
-        "id": "xxxxxxxx",
-        "location_id": 3456789012, <- DMで発行
+        "id": 3456789012, <- DMで発行
+        "origin_id": "xxxxxxxx",
         "weight": 0.33
       }
     ],
@@ -223,6 +223,44 @@ Response:
 }
 ```
 
+#### curlの例
+
+```shell
+curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://dm.tpocdm.com/order-api/orders" -H  "accept: */*" -H  "Content-Type: multipart/form-data" -F "order={
+  "origin_id": "test",
+  "name": "test_order",
+  "description": "test_description",
+  "start_at": "2020-01-01T00:00:00.000Z",
+  "end_at": "2020-01-01T00:00:00.000Z",
+  "state": "INACTIVE",
+  "locations": [
+    {
+      "origin_id": "origin_id1",
+      "weight": 1
+    },
+    {
+      "origin_id": "origin_id2",
+      "weight": 2
+    }
+  ],
+  "creative": {
+    "click_url": "http://example.com",
+    "content": {
+      "advertiser": "organization",
+      "title": "test_title",
+      "description": "test_description",
+      "cta": "test_cta"
+    }
+  },
+  "segments": [
+    {
+      "segment_id": 1,
+      "attr_id": 1
+    }
+  ]
+}" -F "image=@test.png;type=image/png"
+```
+
 #### オーダー(取得)
 
 Method: `GET`
@@ -249,15 +287,18 @@ Response:
     "state": "ACTIVE",
     "locations": [
       {
-        "id": "xxxxxxxx",
+        "id": 1234567890,
+        "origin_id": "xxxxxxxx",
         "weight": 0.33
       },
       {
-        "id": "xxxxxxxx",
+        "id": 2345678901,
+        "origin_id": "xxxxxxxx",
         "weight": 0.33
       },
       {
-        "id": "xxxxxxxx",
+        "id": 3456789012,
+        "origin_id": "xxxxxxxx",
         "weight": 0.33
       }
     ],
@@ -289,6 +330,11 @@ Response:
 }
 ```
 
+#### curlの例
+```shell
+curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/orders/{ID}
+```
+
 #### オーダー(編集)
 
 Method: `PUT`
@@ -299,7 +345,7 @@ Request Body Schema:
 | Path                                | Required | Type                         | Length | Description                                                                                             |
 | ----------------------------------- | -------- | ---------------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
 | order                               | Yes      | application/json             |        | オーダーオブジェクト                                                                                    |
-| \$.origin_id                        | -        | String                       | 255    | wowma広告管理のマスターID                                                                                     |
+| \$.origin_id                        | -        | String                       | 255    | wowma広告プロモID                                                                                     |
 | \$.name                             | -        | String                       | 255    | 任意の名称                                                                                              |
 | \$.description                      | -        | String                       | 255    | 任意の説明文                                                                                            |
 | \$.start_at                         | -        | Date String(ISO 8601)        | 255    | 配信開始日                                                                                              |
@@ -307,8 +353,8 @@ Request Body Schema:
 | \$.state                            | -        | Enum String                  | 255    | ステータス. ACTIVE/INACTIVE から指定.INACTIVE の場合、このオーダーは配信されない.デフォルト値は ACTIVE. |
 | \$.locations                        | -        | Array                        | -      | ロケーションオブジェクトリスト. 配信対象とする枠の情報のリスト.                                         |
 | \$.locations[N]                     | -        | Object                       | -      | ロケーションオブジェクト.配信対象とする枠の情報.                                        |
-| \$.locations[N].id                  | -        | String                      | 255    | wowma広告の表示用ID.配信対象の枠を示す.                                       |
-| \$.locations[N].location_id         | -        | Integer                      | 255    | 配信対象の枠と本オーダーを紐付ける情報の ID.登録時に返却される.                                                        |
+| \$.locations[N].id         | -        | Integer                      | 255    | 配信対象の枠と本オーダーを紐付ける情報の ID.登録時に返却される.                                                        |
+| \$.locations[N].origin_id                  | -        | String                      | 255    | wowma広告の表示用ID.配信対象の枠を示す.                                       |
 | \$.locations[N].weight              | -        | Integer                      | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
 | \$.creative                     | -        | Object                       | -      | クリエイティブオブジェクト. 配信する素材.                                               |
 | \$.creative.id                  | -        | Integer                      | 4096   | クリエイティブオブジェクトと本オーダーを紐付ける ID. オーダー登録時に返却されるものを利用する.          |
@@ -377,15 +423,18 @@ Response:
     "state": "ACTIVE",
     "locations": [
       {
-        "id": "xxxxxxxx",
+        "id": 1234567890,
+        "origin_id": "xxxxxxxx",
         "weight": 0.33
       },
       {
-        "id": "xxxxxxxx",
+        "id": 2345678901,
+        "origin_id": "xxxxxxxx",
         "weight": 0.33
       },
       {
-        "id": "xxxxxxxx",
+        "id": 3456789012,
+        "origin_id": "xxxxxxxx",
         "weight": 0.33
       }
     ],
