@@ -78,7 +78,7 @@ label	value
 
 ==== スマプレフラグ
 
-セグメント: smapure
+セグメント: smapre
 
 [format="tsv", options="header"]
 |===
