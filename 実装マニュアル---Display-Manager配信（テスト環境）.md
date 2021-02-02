@@ -44,8 +44,9 @@ curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=testOrg&ad_type=banner
    "num": 1,
    "list": [
       {
-         "backend": "DisplayManger",
+         "backend": "Dmserver",
          "backend_id": "dm-stg",
+         "raw": null,
          "banner": {
             "id": "272913191",
             "main_image_link": "https://www.test.com/images/a.jpg",
