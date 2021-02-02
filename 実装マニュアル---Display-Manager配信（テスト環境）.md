@@ -26,7 +26,7 @@ SC2 Display Manager APIで利用する共通のパラメータは下記のとお
 |di|Yes|本システムが発行する表示枠ごとの ID|
 |pl|Yes|プラットフォーム識別子を数字で指定(ios_app=1/android_app=2/pc_web=3/sp_web=4)|
 |org|Yes|本システムが発行する 利用契約ごとの ID|
-|ad_type|Yes|広告タイプ（固定値: ad_type=product）|
+|ad_type|Yes|広告タイプ（固定値: ad_type=banner）|
 |mid|Yes|ユーザー識別子(ex: mid=b8hpcg8hv3amvi9dol0g)|
 
 
