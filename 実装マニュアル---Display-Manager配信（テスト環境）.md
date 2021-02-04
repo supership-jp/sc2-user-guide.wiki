@@ -1,5 +1,5 @@
 # 実装マニュアル - Display Manager配信（テスト環境）
-
+SC2 Display Manager APIの最新の仕様および、詳細については [SC2 Display Manager API](https://docs.tpocdm.de/dmserver/index.html) をご確認ください。
 こちらでは、SC2 API Connect 経由で SC2 Display Manager API を呼び出す場合の実装について説明します。
 また、SC2 API Connect 経由で SC2 Display Manager API を呼び出す場合の仕様に関しては、[配信APIリファレンス](https://d33kh29z048fix.cloudfront.net/ad/index.html)をご確認ください。
 
