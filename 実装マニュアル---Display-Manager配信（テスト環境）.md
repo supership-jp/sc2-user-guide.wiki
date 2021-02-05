@@ -28,11 +28,12 @@ SC2 Display Manager APIで利用する共通のパラメータは下記のとお
 |org|Yes|本システムが発行する 利用契約ごとの ID|
 |ad_type|Yes|広告タイプ（固定値: ad_type=banner）|
 |mid|Yes|ユーザー識別子(ex: mid=b8hpcg8hv3amvi9dol0g)|
-
+|width|Yes|画像の幅(ex: width=320)|
+|height|Yes|画像の高さ(ex:height=100|
 
 リクエスト例:
 ```
-curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=testOrg&ad_type=banner&mid=0123456789"
+curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=testOrg&pl=1&ad_type=banner&mid=0123456789&width=320&height=100"
 ```
 
 レスポンス例:
@@ -51,8 +52,8 @@ curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=testOrg&ad_type=banner
             "id": "272913191",
             "main_image_link": "https://www.test.com/images/a.jpg",
             "size": {
-               "width": 100,
-               "height": 150
+               "width": 320,
+               "height": 100
             }
          },
          "tracking": {
