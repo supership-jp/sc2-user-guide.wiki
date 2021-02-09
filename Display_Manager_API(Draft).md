@@ -21,7 +21,7 @@ Authorization: token DM-ACCESS-TOKEN
 
 curlの例
 ```shell
-curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/segments
+curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/v1/segments
 ```
 
 ### トークンの仕様
@@ -74,7 +74,7 @@ curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/s
 #### オーダー(新規登録)
 
 Method: `POST`
-Path: `https://dm.tpocdm.com/order-api/orders`
+Path: `https://dm.tpocdm.com/order-api/v1/orders`
 Request Body Schema:
 `multipart/form-data`形式で下記のパラメータが必要です.
 
@@ -226,7 +226,7 @@ Response:
 #### curlの例
 
 ```shell
-curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://dm.tpocdm.com/order-api/orders" -H  "accept: */*" -H  "Content-Type: multipart/form-data" -F "order={
+curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://dm.tpocdm.com/order-api/v1/orders" -H  "accept: */*" -H  "Content-Type: multipart/form-data" -F "order={
   "origin_id": "test",
   "name": "test_order",
   "description": "test_description",
@@ -264,7 +264,7 @@ curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://dm.tpocdm.com/or
 #### オーダー(取得)
 
 Method: `GET`
-Path: `https://dm.tpocdm.com/order-api/orders/{ID}`
+Path: `https://dm.tpocdm.com/order-api/v1/orders/{ID}`
 
 Response:
 
@@ -303,6 +303,7 @@ Response:
       }
     ],
     "creative": {
+      "id": 1234567890,
       "click_url": "http://wowma.jp/item/xxxxxxxx",
       "content": {
         "advertiser": "(店舗名)",
@@ -332,13 +333,13 @@ Response:
 
 #### curlの例
 ```shell
-curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/orders/{ID}
+curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/v1/orders/{ID}
 ```
 
 #### オーダー(編集)
 
 Method: `PUT`
-Path: `https://dm.tpocdm.com/order-api/orders/{ID}`
+Path: `https://dm.tpocdm.com/order-api/v1/orders/{ID}`
 Request Body Schema:
 `multipart/form-data`形式で下記のパラメータが必要です.更新するカラムのみに値をセットします. 更新しないカラムには何もセットしないでください.
 
@@ -439,6 +440,7 @@ Response:
       }
     ],
     "creative": {
+      "id": 1234567890,
       "click_url": "http://wowma.jp/item/xxxxxxxx",
       "content": {
         "advertiser": "(店舗名)",
