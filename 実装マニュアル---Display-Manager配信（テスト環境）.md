@@ -14,7 +14,7 @@ SC2 Display Manager APIの最新の仕様および、詳細については [SC2 
 | ---- | ----------------------------- |
 | URL  | https://api.tpocdm.de/ad-api/v1/|
 | di   | 別途用意                      |
-| org  | testOrg                       |
+| org  | wowma                         |
 
 ## SC2 Display Manager の利用方法
 ### 基本的な流れ
@@ -26,15 +26,13 @@ SC2 Display Manager APIで利用する共通のパラメータは下記のとお
 | ---- |---- |----------------------------- |
 |di|Yes|本システムが発行する表示枠ごとの ID|
 |pl|Yes|プラットフォーム識別子を数字で指定(ios_app=1/android_app=2/pc_web=3/sp_web=4)|
-|org|Yes|本システムが発行する 利用契約ごとの ID|
+|org|Yes|wowma|
 |ad_type|Yes|広告タイプ（固定値: ad_type=banner）|
 |mid|Yes|ユーザー識別子(ex: mid=b8hpcg8hv3amvi9dol0g)|
-|width|Yes|画像の幅(ex: width=320)|
-|height|Yes|画像の高さ(ex:height=100|
 
 リクエスト例:
 ```
-curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=testOrg&pl=1&ad_type=banner&mid=0123456789&width=320&height=100"
+curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=wowma&pl=1&ad_type=banner&mid=0123456789"
 ```
 
 レスポンス例:
@@ -47,7 +45,7 @@ curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=testOrg&pl=1&ad_type=b
    "list": [
       {
          "backend": "Dmserver",
-         "backend_id": "dm-stg",
+         "backend_id": "sc2-dm-stg",
          "raw": null,
          "banner": {
             "id": "272913191",
