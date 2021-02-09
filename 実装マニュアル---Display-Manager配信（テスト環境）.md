@@ -90,11 +90,11 @@ curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=testOrg&pl=1&ad_type=b
 レスポンスはバナー型（adtype=banner）となります。
 
 バナー型の説明
-| プロパティ | 必須 | 概要|
-| ---- |---- |------|
-|$.list[N].banner|YES|バナーオブジェクト|
-|$.id|YES|広告ID|
-|$.main_image_link|YES|バナー画像のURL|
-|$.size|YES|サイズオブジェクト|
-|$.size.width|YES|画像の幅|
-|$.size.height|YES|画像の高さ|
+| プロパティ | 概要|
+| ---- |------|
+|$.list[N].banner|バナーオブジェクト|
+|$.id|広告ID|
+|$.main_image_link|バナー画像のURL|
+|$.size|サイズオブジェクト|
+|$.size.width|画像の幅|
+|$.size.height|画像の高さ|
