@@ -89,7 +89,7 @@ curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=testOrg&pl=1&ad_type=b
 
 レスポンスはバナー型（adtype=banner）となります。
 
-## バナー型の説明
+## コンテンツの表示（バナー型の説明)
 bannerオブジェクトの項目は下記の通り対応しています。
 下記の対応表を参考に、表示に利用する項目を適宜置き換えて実装ください。
 | プロパティ | 概要|
