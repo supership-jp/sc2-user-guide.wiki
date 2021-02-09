@@ -3,7 +3,6 @@ SC2 Display Manager APIの最新の仕様および、詳細については [SC2 
 こちらでは、SC2 API Connect 経由で SC2 Display Manager API を呼び出す場合の実装について説明します。
 また、SC2 API Connect 経由で SC2 Display Manager API を呼び出す場合の仕様に関しては、[配信APIリファレンス](https://d33kh29z048fix.cloudfront.net/ad/index.html)をご確認ください。
 
-
 ## テスト環境用設定
 
 テスト環境用にプリセットされている設定内容は下記の通りです。
@@ -28,7 +27,7 @@ SC2 Display Manager APIで利用する共通のパラメータは下記のとお
 |pl|Yes|プラットフォーム識別子を数字で指定(ios_app=1/android_app=2/pc_web=3/sp_web=4)|
 |org|Yes|wowma|
 |ad_type|Yes|広告タイプ（固定値: ad_type=banner）|
-|mid|Yes|ユーザー識別子(ex: mid=b8hpcg8hv3amvi9dol0g)|
+|mid|Yes|ユーザー識別子(ex: mid=0123456789)|
 
 リクエスト例:
 ```
