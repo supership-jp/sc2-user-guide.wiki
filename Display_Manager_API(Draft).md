@@ -92,7 +92,7 @@ Request Body Schema:
 | \$.locations[N].origin_id                  | -        | String               | 255    | wowma広告の表示用ID.配信対象の枠を示す.                                                |
 | \$.locations[N].weight              | -        | Integer               | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
 | \$.creative                     | Yes      | Object                | -      | クリエイティブオブジェクト. 配信する素材.                                               |
-| \$.creative.click_url           | Yes      | Integer               | 4096   | 遷移先 URL.                                                                                             |
+| \$.creative.click_url           | Yes      | String               | 4096   | 遷移先 URL.                                                                                             |
 | \$.creative.content             | Yes      | Object                | -      | 配信する素材の情報.                                                                                     |
 | \$.creative.content.advertiser  | -        | String                | 255    | 広告主名                                                                                                |
 | \$.creative.content.title       | -        | String                | 255    | タイトル                                                                                                |
@@ -155,7 +155,7 @@ Response:
 
 | Response Code | Response Body |
 | ------------- | ------------- |
-| 200           | OK            |
+| 201           | Created       |
 | 400           | Invalid Input |
 
 #### Sample Response(OK)
@@ -359,7 +359,7 @@ Request Body Schema:
 | \$.locations[N].weight              | -        | Integer                      | 10     | 配信対象の枠における本オーダーの配信ウェイト.                                                           |
 | \$.creative                     | -        | Object                       | -      | クリエイティブオブジェクト. 配信する素材.                                               |
 | \$.creative.id                  | -        | Integer                      | 4096   | クリエイティブオブジェクトと本オーダーを紐付ける ID. オーダー登録時に返却されるものを利用する.          |
-| \$.creative.click_url           | -        | Integer                      | 4096   | 遷移先 URL.                                                                                             |
+| \$.creative.click_url           | -        | String                      | 4096   | 遷移先 URL.                                                                                             |
 | \$.creative.content             | -        | Object                       | -      | 配信する素材の情報.                                                                                     |
 | \$.creative.content.advertiser  | -        | String                       | 255    | 広告主名                                                                                                |
 | \$.creative.content.title       | -        | String                       | 255    | タイトル                                                                                                |
@@ -406,7 +406,7 @@ Response:
 
 | Response Code | Response Body   |
 | ------------- | --------------- |
-| 200           | OK              |
+| 201           | Created         |
 | 404           | Order Not Found |
 | 422           | Invalid Input   |
 
