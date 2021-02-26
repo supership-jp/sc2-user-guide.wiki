@@ -1,4 +1,4 @@
-# SC2 Display Manager API 仕様(Draft)
+# SC2 Display Manager API 仕様
 
 このドキュメントは SC2 Display Manager API 仕様案です.  
 SC2 Display Manager API は、以下の機能を持っています.
