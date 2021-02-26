@@ -58,6 +58,14 @@ curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/v
 
 画像やテキスト、配信期間などの設定を行う API です.
 
+### ステータスコードの扱い
+
+200系は正常、400,500系はエラーとして扱ってください。
+
+レスポンスステータスの仕様は、RFCに準拠しており、サービス固有のステータスコードはございません。
+
+[参考](https://developer.mozilla.org/ja/docs/Web/HTTP/Status)
+
 ### セグメント API
 
 セグメントは、ターゲティング時に使用するユーザー群となるオブジェクトです.
