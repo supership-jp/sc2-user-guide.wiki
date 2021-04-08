@@ -119,8 +119,8 @@ order={
     "origin_id": "1234567890",
     "name": "ディスプレイ広告_サイトトップバナー枠",
     "description": null,
-    "start_at": "2020-01-01 09:00:00+0900",
-    "end_at": "2020-01-31 09:00:00+0900",
+    "start_at": "2020-01-01T09:00:00+0900",
+    "end_at": "2020-01-31T09:00:00+0900",
     "state": "ACTIVE",
     "locations": [
         {
@@ -175,8 +175,8 @@ Response:
     "origin_id": "1234567890",
     "name": "ディスプレイ広告_サイトトップバナー枠",
     "description": null,
-    "start_at": "2020-01-01 09:00:00+0900",
-    "end_at": "2020-01-31 09:00:00+0900",
+    "start_at": "2020-01-01T00:00:00.000Z",
+    "end_at": "2020-01-31T00:00:00.000Z",
     "state": "ACTIVE",
     "locations": [
       {
@@ -238,8 +238,8 @@ curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://dm.tpocdm.com/or
   "origin_id": "test",
   "name": "test_order",
   "description": "test_description",
-  "start_at": "2020-01-01T00:00:00.000Z",
-  "end_at": "2020-01-01T00:00:00.000Z",
+  "start_at": "2020-01-01T09:00:00.000+0900",
+  "end_at": "2020-01-31T09:00:00.000+0900",
   "state": "INACTIVE",
   "locations": [
     {
@@ -290,8 +290,8 @@ Response:
     "origin_id": "1234567890",
     "name": "ディスプレイ広告_サイトトップバナー枠",
     "description": null,
-    "start_at": "2020-01-01 09:00:00+0900",
-    "end_at": "2020-01-31 09:00:00+0900",
+    "start_at": "2020-01-01T00:00:00.000Z",
+    "end_at": "2020-01-31T00:00:00.000Z",
     "state": "ACTIVE",
     "locations": [
       {
@@ -400,7 +400,7 @@ image=@xxx.png
 
 ```
 order={
-  "start_at": "2020-02-01 12:00:00+0900",
+  "start_at": "2020-02-01T12:00:00+0900",
   "creative": {
     "id": 2345,
     "content": {
@@ -427,8 +427,8 @@ Response:
     "origin_id": "1234567890",
     "name": "ディスプレイ広告_サイトトップバナー枠",
     "description": null,
-    "start_at": "2020-01-01 09:00:00+0900",
-    "end_at": "2020-01-31 09:00:00+0900",
+    "start_at": "2020-02-01T03:00:00.000Z",
+    "end_at": "2020-02-31T00:00:00.000Z",
     "state": "ACTIVE",
     "locations": [
       {
