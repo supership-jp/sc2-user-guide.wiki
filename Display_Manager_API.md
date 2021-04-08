@@ -238,8 +238,8 @@ curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://dm.tpocdm.com/or
   "origin_id": "test",
   "name": "test_order",
   "description": "test_description",
-  "start_at": "2020-01-01T09:00:00.000+0900",
-  "end_at": "2020-01-31T09:00:00.000+0900",
+  "start_at": "2020-01-01T09:00:00+0900",
+  "end_at": "2020-01-31T09:00:00+0900",
   "state": "INACTIVE",
   "locations": [
     {
