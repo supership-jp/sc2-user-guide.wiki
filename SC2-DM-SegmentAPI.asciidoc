@@ -169,6 +169,22 @@ label	value
 不明	0
 |===
 
+==== でんき契約状態
+
+セグメント:elect_contract_status
+
+[format="tsv", options="header"]
+|===
+label	value
+	
+なし	1
+手続中	2
+有効	3
+解約	4
+申込取消	5
+不明 0
+|===
+
 == 一覧
 
 .リクエスト例
