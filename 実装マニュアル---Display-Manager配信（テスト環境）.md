@@ -28,7 +28,7 @@ SC2 Display Manager APIで利用する共通のパラメータは下記のとお
 |org|Yes|wowma|
 |ad_type|Yes|広告タイプ（固定値: ad_type=banner）|
 |mid|Yes|ユーザー識別子(ex: mid=0123456789)|
-|ref:|-|付与したいパラメーター|
+|ref:|-|付与したいパラメーターを指定(ex: aaaa=1)|
 
 リクエスト例:
 ```
