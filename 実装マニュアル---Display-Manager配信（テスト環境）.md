@@ -28,10 +28,11 @@ SC2 Display Manager APIで利用する共通のパラメータは下記のとお
 |org|Yes|wowma|
 |ad_type|Yes|広告タイプ（固定値: ad_type=banner）|
 |mid|Yes|ユーザー識別子(ex: mid=0123456789)|
+|ref:|-|付与したいパラメーター|
 
 リクエスト例:
 ```
-curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=wowma&pl=1&ad_type=banner&mid=0123456789"
+curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=wowma&pl=1&ad_type=banner&mid=0123456789&ref:aaaa=1"
 ```
 
 レスポンス例:
@@ -61,12 +62,12 @@ curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=wowma&pl=1&ad_type=ban
                "seq": 0
             },
             "click": {
-               "rd": "https://ev.tpocdm.de/v1/ev?id=buig4obc..",
+               "rd": "https://ev.tpocdm.de/v1/ev?id=buig4obc...?aaaa=1",
                "cl": [
                   {
-                     "url": "https://ev.tpocdm.de/v1/ev?id=buig4obc1osnrbnq",
+                     "url": "https://ev.tpocdm.de/v1/ev?id=buig4obc...?aaaa=1",
                      "type": 3,
-                     "seq": 0
+                     "seq": 1
                   }
                ],
                "link": "http://localhost:9998/click/display/ads/"
