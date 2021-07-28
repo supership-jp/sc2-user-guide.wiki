@@ -3,7 +3,9 @@
 
 ## リクエストパラメータ
 Method: `POST`
+
 Path: `https://dm.tpocdm.com/order-api/v1/orders`
+
 Request Body Schema:
 `multipart/form-data`形式で下記のパラメータが必要です.
 
