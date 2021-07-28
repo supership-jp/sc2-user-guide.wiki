@@ -87,8 +87,8 @@ Response:
 #### Sample Response(OK)
 
 ```json
-}
-    examination_result={
+{
+    "examination_result":{
         "shop_id":"100",
         "id":"1",
         "status":"2",
