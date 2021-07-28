@@ -11,8 +11,9 @@ Request Body Schema:
 
 形式で下記のパラメータが必要です.
 
-| Params |                             |
-| ---- | ----------------------------- |
-| URL  | https://api.tpocdm.de/ad-api/v1/|
-| di   | 別途用意                      |
-| org  | wowma                         |
+| Path                                | Required | Type                  | Length | Description                                                                                             |
+| ----------------------------------- | -------- | --------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
+| order                               | Yes      | application/json      |        | オーダーオブジェクト                                                                                    |
+| \$.origin_id                        | -        | String                | 255    | wowma広告プロモID                                                                                      |
+| \$.name                             | -        | String                | 255    | 任意の名称                                                                                              |
+| \$.description                      | -        | String                | 255    | 任意の説明文                                                                                            |
