@@ -64,3 +64,158 @@ Request Body Schema:
 | \$.id                        | Yes        | Integer                | 20    | クリエイティブID                                                                                      |
 | \$.status                             | Yes        | Enum Integer                | 1    | 1：審査OK　2:審査NG                                                                                              |
 | \$.ng_description                      | -        | String                | 255    | 審査NGの場合、NG理由が返却                                                                                            |
+
+```json
+order={
+    "origin_id": "1234567890",
+    "name": "ディスプレイ広告_サイトトップバナー枠",
+    "description": null,
+    "start_at": "2020-01-01T09:00:00+0900",
+    "end_at": "2020-01-31T09:00:00+0900",
+    "state": "ACTIVE",
+    "locations": [
+        {
+            "origin_id": "xxxxxxxx",
+            "weight": 0.33
+        },
+        {
+            "origin_id": "xxxxxxxx",
+            "weight": 0.33
+        },
+        {
+            "origin_id": "xxxxxxxx",
+            "weight": 0.33
+        }
+    ],
+    "creative": {
+      "click_url": "http://wowma.jp/item/xxxxxxxx",
+      "content": {
+        "advertiser": "(店舗名)",
+        "title": "(テキスト/訴求文言)",
+        "description": null,
+        "cta": null
+      }
+    },
+    "segments": [
+        {
+            "segment_id": 1,
+            "attr_id": 1
+        },
+        {
+            "segment_id": 2,
+            "attr_id": 7
+        }
+    ]
+}
+image=@banner.jpg
+```
+
+Response:
+
+| Response Code | Response Body |
+| ------------- | ------------- |
+| 201           | Created       |
+| 400           | Invalid Input |
+
+#### Sample Response(OK)
+
+```json
+{
+  "order": {
+    "id": 1234567890,
+    "origin_id": "1234567890",
+    "name": "ディスプレイ広告_サイトトップバナー枠",
+    "description": null,
+    "start_at": "2020-01-01T00:00:00.000Z",
+    "end_at": "2020-01-31T00:00:00.000Z",
+    "state": "ACTIVE",
+    "locations": [
+      {
+        "id": 1234567890, <- DMで発行
+        "origin_id": "xxxxxxxx",
+        "weight": 0.33
+      },
+      {
+        "id": 2345678901, <- DMで発行
+        "origin_id": "xxxxxxxx",
+        "weight": 0.33
+      },
+      {
+        "id": 3456789012, <- DMで発行
+        "origin_id": "xxxxxxxx",
+        "weight": 0.33
+      }
+    ],
+    "creative": {
+      "id": 1234567890,
+      "click_url": "http://wowma.jp/item/xxxxxxxx",
+      "content": {
+        "advertiser": "(店舗名)",
+        "title": "(テキスト/訴求文言)",
+        "description": null,
+        "cta": null
+      }
+    },
+    "segments": [
+      {
+        "id": 1234567890,
+        "segment_id": 1,
+        "attr_id": 1
+      },
+      {
+        "id": 1234567890,
+        "segment_id": 2,
+        "attr_id": 7
+      }
+    ]
+  }
+}
+```
+
+#### Sample Response(Invalid Input)
+
+```json
+{
+  "errors": {
+    "start_at": ["Start at can't be blank"]
+  }
+}
+```
+
+#### curlの例
+
+```shell
+curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://dm.tpocdm.com/order-api/v1/orders" -H  "accept: */*" -H  "Content-Type: multipart/form-data" -F "order={
+  "origin_id": "test",
+  "name": "test_order",
+  "description": "test_description",
+  "start_at": "2020-01-01T09:00:00+0900",
+  "end_at": "2020-01-31T09:00:00+0900",
+  "state": "INACTIVE",
+  "locations": [
+    {
+      "origin_id": "origin_id1",
+      "weight": 1
+    },
+    {
+      "origin_id": "origin_id2",
+      "weight": 2
+    }
+  ],
+  "creative": {
+    "click_url": "http://example.com",
+    "content": {
+      "advertiser": "organization",
+      "title": "test_title",
+      "description": "test_description",
+      "cta": "test_cta"
+    }
+  },
+  "segments": [
+    {
+      "segment_id": 1,
+      "attr_id": 1
+    }
+  ]
+}" -F "image=@test.png;type=image/png"
+```
