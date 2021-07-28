@@ -59,8 +59,8 @@ Request Body Schema:
 
 | Path                                | Required | Type                  | Length | Description                                                                                             |
 | ----------------------------------- | -------- | --------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
+| examination_result                               | Yes      | application/json      | -       | 審査結果オブジェクト                                                                                    |
 | shop_id                               | Yes      | Integer      | 1       | 店舗ID                                                                                    |
 | id                        | Yes        | Integer                | 20    | クリエイティブID                                                                                      |
 | status                             | Yes        | Enum Integer                | 1    | 1：審査OK　2:審査NG                                                                                              |
-| ng_description                      | -        | String                | 255    | 審査NGの場合、NG理由が返却                                                                                            |
 | ng_description                      | -        | String                | 255    | 審査NGの場合、NG理由が返却                                                                                            |
