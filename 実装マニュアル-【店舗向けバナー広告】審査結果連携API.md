@@ -50,7 +50,7 @@ curl -H "Authorization: token DM-ACCESS-TOKEN" https://dm.tpocdm.com/order-api/v
 ## リクエストパラメータ
 Method: `POST`
 
-Path: `https://dm.tpocdm.com/order-api/v1/orders`
+Path: `エンドポイントが決定次第記載`
 
 Request Body Schema:
 `multipart/form-data`
@@ -82,59 +82,18 @@ Response:
 | ------------- | ------------- |
 | 201           | Created       |
 | 400           | Invalid Input |
+| 404           | Not Found |
 
 #### Sample Response(OK)
 
 ```json
-{
-  "order": {
-    "id": 1234567890,
-    "origin_id": "1234567890",
-    "name": "ディスプレイ広告_サイトトップバナー枠",
-    "description": null,
-    "start_at": "2020-01-01T00:00:00.000Z",
-    "end_at": "2020-01-31T00:00:00.000Z",
-    "state": "ACTIVE",
-    "locations": [
-      {
-        "id": 1234567890, <- DMで発行
-        "origin_id": "xxxxxxxx",
-        "weight": 0.33
-      },
-      {
-        "id": 2345678901, <- DMで発行
-        "origin_id": "xxxxxxxx",
-        "weight": 0.33
-      },
-      {
-        "id": 3456789012, <- DMで発行
-        "origin_id": "xxxxxxxx",
-        "weight": 0.33
-      }
-    ],
-    "creative": {
-      "id": 1234567890,
-      "click_url": "http://wowma.jp/item/xxxxxxxx",
-      "content": {
-        "advertiser": "(店舗名)",
-        "title": "(テキスト/訴求文言)",
-        "description": null,
-        "cta": null
-      }
-    },
-    "segments": [
-      {
-        "id": 1234567890,
-        "segment_id": 1,
-        "attr_id": 1
-      },
-      {
-        "id": 1234567890,
-        "segment_id": 2,
-        "attr_id": 7
-      }
-    ]
-  }
+}
+    examination_result={
+        "shop_id":"100",
+        "id":"1",
+        "status":"2",
+        "ng_description":"広告クリエイティブに紐づけられているカテゴリが不正です"
+    }
 }
 ```
 
@@ -143,7 +102,18 @@ Response:
 ```json
 {
   "errors": {
-    "start_at": ["Start at can't be blank"]
+    "shop_id": ["shop_id can't be blank"]
+  }
+}
+```
+
+
+#### Sample Response(Not Found)
+
+```json
+{
+  "errors": {
+    "shop_id": ["shop_id can't found"]
   }
 }
 ```
@@ -151,37 +121,9 @@ Response:
 #### curlの例
 
 ```shell
-curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://dm.tpocdm.com/order-api/v1/orders" -H  "accept: */*" -H  "Content-Type: multipart/form-data" -F "order={
-  "origin_id": "test",
-  "name": "test_order",
-  "description": "test_description",
-  "start_at": "2020-01-01T09:00:00+0900",
-  "end_at": "2020-01-31T09:00:00+0900",
-  "state": "INACTIVE",
-  "locations": [
-    {
-      "origin_id": "origin_id1",
-      "weight": 1
-    },
-    {
-      "origin_id": "origin_id2",
-      "weight": 2
-    }
-  ],
-  "creative": {
-    "click_url": "http://example.com",
-    "content": {
-      "advertiser": "organization",
-      "title": "test_title",
-      "description": "test_description",
-      "cta": "test_cta"
-    }
-  },
-  "segments": [
-    {
-      "segment_id": 1,
-      "attr_id": 1
-    }
-  ]
-}" -F "image=@test.png;type=image/png"
+curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "エンドポイントが決定次第記載" -H  "accept: */*" -H  "Content-Type: multipart/form-data" -F examination_result={
+    "shop_id":"100",
+    "id":"12345",
+    "status":"1"
+}"
 ```
