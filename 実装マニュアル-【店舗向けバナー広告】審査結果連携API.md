@@ -59,7 +59,7 @@ Request Body Schema:
 
 | Path                                | Required | Type                  | Length | Description                                                                                             |
 | ----------------------------------- | -------- | --------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
-| examination_result | Yes | application/json |        | 審査結果オブジェクト                                                                                    
+| examination_result | Yes | application/json | -       | 審査結果オブジェクト                                                                                    
 |
 | shop_id                               | Yes      | Integer      | 1       | 店舗ID                                                                                    |
 | id                        | Yes        | Integer                | 20    | クリエイティブID                                                                                      |
