@@ -13,7 +13,7 @@ Request Body Schema:
 
 | Path                                | Required | Type                  | Length | Description                                                                                             |
 | ----------------------------------- | -------- | --------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
-| order                               | Yes      | application/json      |        | オーダーオブジェクト                                                                                    |
-| \$.origin_id                        | -        | String                | 255    | wowma広告プロモID                                                                                      |
-| \$.name                             | -        | String                | 255    | 任意の名称                                                                                              |
-| \$.description                      | -        | String                | 255    | 任意の説明文                                                                                            |
+| shop_id                               | Yes      | application/json      |        | 店舗ID                                                                                    |
+| id                        | Yes        | String                | 255    | クリエイティブID                                                                                      |
+| status                             | Yes        | String                | 255    | 1：審査OK　　2:審査NG                                                                                              |
+| ng_description                      | -        | String                | 255    | 審査NGの場合、NG理由が返却                                                                                            |
