@@ -69,10 +69,10 @@ Sample:
 
 ```json
 examination_result={
-    "shop_id" = "100",
-    "id" = "1",
-    "status" = "2",
-    "ng_description" = "広告クリエイティブに紐づけられているカテゴリが不正です"
+    "shop_id":"100",
+    "id":"1",
+    "status":"2",
+    "ng_description":"広告クリエイティブに紐づけられているカテゴリが不正です"
 }
 ```
 
