@@ -65,49 +65,15 @@ Request Body Schema:
 | \$.status                             | Yes        | Enum Integer                | 1    | 1：審査OK　2:審査NG                                                                                              |
 | \$.ng_description                      | -        | String                | 255    | 審査NGの場合、NG理由が返却                                                                                            |
 
+Sample:
+
 ```json
-order={
-    "origin_id": "1234567890",
-    "name": "ディスプレイ広告_サイトトップバナー枠",
-    "description": null,
-    "start_at": "2020-01-01T09:00:00+0900",
-    "end_at": "2020-01-31T09:00:00+0900",
-    "state": "ACTIVE",
-    "locations": [
-        {
-            "origin_id": "xxxxxxxx",
-            "weight": 0.33
-        },
-        {
-            "origin_id": "xxxxxxxx",
-            "weight": 0.33
-        },
-        {
-            "origin_id": "xxxxxxxx",
-            "weight": 0.33
-        }
-    ],
-    "creative": {
-      "click_url": "http://wowma.jp/item/xxxxxxxx",
-      "content": {
-        "advertiser": "(店舗名)",
-        "title": "(テキスト/訴求文言)",
-        "description": null,
-        "cta": null
-      }
-    },
-    "segments": [
-        {
-            "segment_id": 1,
-            "attr_id": 1
-        },
-        {
-            "segment_id": 2,
-            "attr_id": 7
-        }
-    ]
+examination_result={
+    "shop_id" = "100",
+    "id" = "1",
+    "status" = "2",
+    "ng_description" = "広告クリエイティブに紐づけられているカテゴリが不正です"
 }
-image=@banner.jpg
 ```
 
 Response:
