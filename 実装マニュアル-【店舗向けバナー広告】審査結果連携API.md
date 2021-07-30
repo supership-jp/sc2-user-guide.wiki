@@ -59,16 +59,15 @@ Request Body Schema:
 
 | Path                                | Required | Type                  | Length | Description                                                                                             |
 | ----------------------------------- | -------- | --------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
-| examination_result                               | Yes      | application/json      | -       | 審査結果オブジェクト                                                                                    |
-| \$.shop_id                               | Yes      | Integer      | 20       | 店舗ID                                                                                    |
-| \$.id                        | Yes        | Integer                | 20    | クリエイティブID                                                                                      |
-| \$.status                             | Yes        | Enum Integer                | 1    | 1：審査OK　2:審査NG                                                                                              |
-| \$.ng_description                      | -        | String                | 255    | 審査NGの場合、NG理由が返却                                                                                            |
+| shop_id                               | Yes      | Integer      | 20       | 店舗ID                                                                                    |
+| id                        | Yes        | Integer                | 20    | クリエイティブID                                                                                      |
+| status                             | Yes        | Enum Integer                | 1    | 1：審査OK　2:審査NG                                                                                              |
+| ng_description                      | -        | String                | 255    | 審査NGの場合、NG理由が返却                                                                                            |
 
 Sample:
 
 ```json
-examination_result={
+{
     "shop_id":"100",
     "id":"1",
     "status":"2",
@@ -88,7 +87,7 @@ Response:
 
 ```json
 {
-    "examination_result":{
+    {
         "shop_id":"100",
         "id":"1",
         "status":"2",
@@ -121,7 +120,8 @@ Response:
 #### curlの例
 
 ```shell
-curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "エンドポイントが決定次第記載" -H  "accept: */*" -H  "Content-Type: multipart/form-data" -F examination_result={
+curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "エンドポイントが決定次第記載" -H  "accept: */*" -H  "Content-Type: multipart/form-data" -F 
+{
     "shop_id":"100",
     "id":"12345",
     "status":"1"
