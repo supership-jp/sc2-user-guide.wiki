@@ -81,6 +81,7 @@ Response:
 | 200           | OK       |
 | 400           | Invalid Input |
 | 404           | Not Found |
+| 500           | Internal Server Error |
 
 #### Sample Response(OK)
 
