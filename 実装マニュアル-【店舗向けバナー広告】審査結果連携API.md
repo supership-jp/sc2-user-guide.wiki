@@ -61,7 +61,7 @@ Request Body Schema:
 | shop_id                               | Yes      | Integer      | 20       | 店舗ID                                                                                    |
 | id                        | Yes        | Integer                | 20    | クリエイティブID                                                                                      |
 | status                             | Yes        | Enum Integer                | 1    | 1：審査OK　2:審査NG                                                                                              |
-| ng_description                      | -        | String                | 255    | 審査NGの場合、NG理由が返却                                                                                            |
+| ng_description                      | -        | String                | 8000    | 審査NGの場合、NG理由が返却                                                                                            |
 
 Sample:
 
@@ -78,7 +78,7 @@ Response:
 
 | Response Code | Response Body |
 | ------------- | ------------- |
-| 201           | Created       |
+| 200           | OK       |
 | 400           | Invalid Input |
 | 404           | Not Found |
 
