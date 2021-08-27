@@ -49,79 +49,114 @@ curl -H "Authorization: token DM-ACCESS-TOKEN" エンドポイントは決定次
 ## リクエストパラメータ
 Method: `POST`
 
-Path: `エンドポイントが決定次第記載`
+Path: `https://wowma.adm.tpocdm.de/order-api/adm/creative/examination`
 
 Request Body Schema:
-`multipart/form-data`
+`application/json`
 
 形式で下記のパラメータが必要です.
 
 | Path                                | Required | Type                  | Length | Description                                                                                             |
 | ----------------------------------- | -------- | --------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
-| shop_id                               | Yes      | Integer      | 20       | 店舗ID                                                                                    |
+| shop_id                               | Yes      | String      | 20       | 店舗ID                                                                                    |
 | id                        | Yes        | Integer                | 20    | クリエイティブID                                                                                      |
 | status                             | Yes        | Enum Integer                | 1    | 1：審査OK　2:審査NG                                                                                              |
-| ng_description                      | -        | String                | 8000    | 審査NGの場合、NG理由が返却                                                                                            |
+| ng_description                      | -        | String                | 8000    | 審査NGの場合、NG理由を返却。複数行ある場合は\nで改行。                                                                                      |
 
 Sample:
 
 ```json
 {
-    "shop_id":"100",
-    "id":"1",
-    "status":"2",
-    "ng_description":"広告クリエイティブに紐づけられているカテゴリが不正です"
+  "shop_id": "100",
+  "id": 1,
+  "status": 2,
+  "ng_description": "広告クリエイティブに紐づけられているカテゴリが不正です。\n遷移先が不正です。"
 }
 ```
 
 Response:
 
-| Response Code | Response Body |
+| Response Code | Status |
 | ------------- | ------------- |
 | 200           | OK       |
-| 400           | Invalid Input |
+| 201           | Created       |
+| 400           | Bad Request |
+| 401           | Unauthorized |
 | 404           | Not Found |
 | 500           | Internal Server Error |
+
+一般的なHTTPステータスコードに準拠します。([参考](https://developer.mozilla.org/ja/docs/Web/HTTP/Status))
+
+レスポンス
+
+| Path                                | Required | Type                  | Length | Description                                                                                             |
+| ----------------------------------- | -------- | --------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
+| shop_id                               | Yes      | String      | 20       | 店舗ID                                                                                    |
+| id                        | Yes        | Integer                | 20    | クリエイティブID                                                                                      |
+| status                             | Yes        | Enum Integer                | 1    | 1：審査OK　2:審査NG                                                                                              |
+| ng_description                      | -        | String                | 8000    | 審査NGの場合、NG理由を返却。複数行ある場合は\nで改行。                                                                                      |
 
 #### Sample Response(OK)
 
 ```json
 {
-  "shop_id":"100",
-  "id":"1",
-  "status":"2",
-  "ng_description":"広告クリエイティブに紐づけられているカテゴリが不正です"
+  "id": 1,
+  "shop_id": "100",
+  "status": 2,
+  "ng_description": "広告クリエイティブに紐づけられているカテゴリが不正です。\n遷移先が不正です。"
 }
 ```
 
-#### Sample Response(Invalid Input)
+エラーレスポンス
+| Path                                | Required | Type                  | Description                                                                                             |
+| ----------------------------------- | -------- | --------------------- | ------------------------------------------------------------------------------------------------------- |
+| statusCode                              | Yes      | Integer       | ステータスコード                                                                                    |
+| error                        | Yes        | String                 | エラー名 |
+| message                             | Yes        | String \| Array    | エラーメッセージ。バリデーションエラーの場合はArray。                                                                                              |
+| message[n].target                             | No        | Object    | バリデーション対象のリクエストデータ                                                                                              |
+| message[n].property                             | No        | String    | バリデーション対応のキー名                                                                                             |
+| message[n].children                             | No        | Array    | ネストしたキーで発生したバリデーションエラー情報。今回は常に空。                                                                                            |
+| message[n].constraints                             | No        | Object    | バリデーションエラー名とエラーメッセージ。                                                                                            |
+
+
+#### Sample Response(Bad Request)
 
 ```json
 {
-  "errors": {
-    "shop_id": ["shop_id can't be blank"]
-  }
+  "statusCode": 400,
+  "error": "Bad Request",
+  "message": [
+    {
+      "target": {
+        "shop_id": ""
+      },
+      "property": "shop_id",
+      "children": [],
+      "constraints": {
+        "isNotEmpty": "shop_id must be empty"
+      }
+    }
+  ]
 }
 ```
-
 
 #### Sample Response(Not Found)
 
 ```json
 {
-  "errors": {
-    "shop_id": ["shop_id can't found"]
-  }
+  "statusCode": 404,
+  "error": "Not Found",
+  "message": "creative not found"
 }
 ```
 
 #### curlの例
 
 ```shell
-curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "エンドポイントが決定次第記載" -H  "accept: */*" -H  "Content-Type: multipart/form-data" -F 
+curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "エンドポイントが決定次第記載" -H  "accept: */*" -H  "Content-Type: application/json" 
 {
     "shop_id":"100",
-    "id":"12345",
-    "status":"1"
+    "id": 12345,
+    "status": 1
 }"
 ```
