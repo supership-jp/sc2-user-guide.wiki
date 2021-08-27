@@ -46,10 +46,16 @@ curl -H "Authorization: token DM-ACCESS-TOKEN" エンドポイントは決定次
 
 有効期限が永続で、リフレッシュも不要なため、有事の際にご利用いただく想定です。
 
+## ドメイン
+
+検証環境Domain: `https://wowma.adm.tpocdm.de`
+
+本番環境Domain: `https://wowma.adm.tpocdm.com`
+
 ## リクエストパラメータ
 Method: `POST`
 
-Path: `https://wowma.adm.tpocdm.de/order-api/adm/creative/examination`
+Path: `/order-api/adm/creative/examination`
 
 Request Body Schema:
 `application/json`
