@@ -48,9 +48,11 @@ curl -H "Authorization: token DM-ACCESS-TOKEN" エンドポイントは決定次
 
 ## ドメイン
 
-検証環境Domain: `https://wowma.adm.tpocdm.de`
+検証環境Domain: `wowma.adm.tpocdm.de`
 
-本番環境Domain: `https://wowma.adm.tpocdm.com`
+本番環境Domain: `wowma.adm.tpocdm.com`
+
+プロトコルは`https`
 
 ## リクエストパラメータ
 Method: `POST`
