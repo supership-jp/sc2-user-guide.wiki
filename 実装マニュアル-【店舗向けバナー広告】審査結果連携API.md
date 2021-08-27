@@ -161,7 +161,7 @@ Response:
 #### curlの例
 
 ```shell
-curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "エンドポイントが決定次第記載" -H  "accept: */*" -H  "Content-Type: application/json" 
+curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://wowma.adm.tpocdm.de/order-api/adm/creative/examination" -H  "accept: */*" -H  "Content-Type: application/json" 
 {
     "shop_id":"100",
     "id": 12345,
