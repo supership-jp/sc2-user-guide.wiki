@@ -57,7 +57,7 @@ curl -H "Authorization: token DM-ACCESS-TOKEN" エンドポイントは決定次
 ## リクエストパラメータ
 Method: `POST`
 
-Path: `/order-api/adm/creative/examination`
+Path: `/order-api/v1/creative/examination`
 
 Request Body Schema:
 `application/json`
@@ -161,7 +161,7 @@ Response:
 #### curlの例
 
 ```shell
-curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://wowma.adm.tpocdm.de/order-api/adm/creative/examination" -H  "accept: */*" -H  "Content-Type: application/json" 
+curl -H "Authorization: token DM-ACCESS-TOKEN" -X POST "https://wowma.adm.tpocdm.de/order-api/v1/creative/examination" -H  "accept: */*" -H  "Content-Type: application/json" 
 {
     "shop_id":"100",
     "id": 12345,
