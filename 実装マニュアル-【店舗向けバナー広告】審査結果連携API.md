@@ -86,7 +86,6 @@ Response:
 
 | Response Code | Status |
 | ------------- | ------------- |
-| 200           | OK       |
 | 201           | Created       |
 | 400           | Bad Request |
 | 401           | Unauthorized |
@@ -104,7 +103,7 @@ Response:
 | status                             | Yes        | Enum Integer                | 1    | 1：審査OK　2:審査NG                                                                                              |
 | ng_description                      | -        | String                | 8000    | 審査NGの場合、NG理由を返却。複数行ある場合は\nで改行。                                                                                      |
 
-#### Sample Response(OK)
+#### Sample Response(201 Created)
 
 ```json
 {
