@@ -15,7 +15,7 @@ Authorization: token DM-ACCESS-TOKEN
 
 curlの例
 ```shell
-curl -X POST -H "Content-Type: application/json" -H "Authorization: token DM-ACCESS-TOKEN" -d '{"shop_id":"100","crieti":}' https://wowma.adm.tpocdm.com/order-api/v1/creative/examination
+curl -X POST -H "Content-Type: application/json" -H "Authorization: token DM-ACCESS-TOKEN" -d '{"shop_id":"100","id":12345,"status":1}' https://wowma.adm.tpocdm.com/order-api/v1/creative/examination
 ```
 
 ### トークンの仕様
