@@ -48,9 +48,9 @@ curl -X POST -H "Content-Type: application/json" -H "Authorization: token DM-ACC
 
 ## ドメイン
 
-検証環境Domain: `wowma.adm.tpocdm.de`
+検証環境Domain: `adm.tpocdm.de`
 
-本番環境Domain: `wowma.adm.tpocdm.com`
+本番環境Domain: `adm.tpocdm.com`
 
 プロトコルは`https`
 
