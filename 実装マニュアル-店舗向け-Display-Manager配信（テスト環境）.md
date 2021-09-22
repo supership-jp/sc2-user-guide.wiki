@@ -9,7 +9,7 @@
 
 | 項目 | 値                            |
 | ---- | ----------------------------- |
-| URL  | https://api.tpocdm.de/ad-api/v1/|
+| URL  | https://api.tpocdm.de/ad-api/|
 | di   | 別途用意                      |
 | org  | wowma                         |
 
@@ -61,15 +61,15 @@ curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=wowma&pl=1&ad_type=ban
          },
          "tracking": {
             "imp": {
-               "url": "https://ev.tpocdm.de/v1/ev..",
+               "url": "https://ev.tpocdm.de/ev..",
                "type": 1,
                "seq": 0
             },
             "click": {
-               "rd": "https://ev.tpocdm.de/v1/ev?id=buig4obc...?aaaa=1",
+               "rd": "https://ev.tpocdm.de/ev?id=buig4obc...?aaaa=1",
                "cl": [
                   {
-                     "url": "https://ev.tpocdm.de/v1/ev?id=buig4obc...?aaaa=1",
+                     "url": "https://ev.tpocdm.de/ev?id=buig4obc...?aaaa=1",
                      "type": 3,
                      "seq": 1
                   }
@@ -78,7 +78,7 @@ curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=wowma&pl=1&ad_type=ban
             },
             "viewables": [
                {
-                  "url": "https://ev.tpocdm.de/v1/ev?ev=view&id=bui",
+                  "url": "https://ev.tpocdm.de/ev?ev=view&id=bui",
                   "type": 2,
                   "seq": 0
                }
@@ -119,10 +119,10 @@ bannerオブジェクトの項目は下記の通り対応しています。
       "seq": 0
     },
     "click": {
-      "rd": "https://ev.tpocdm.de/v1/ev/?id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&ev=rd&rd=https://e.s4p.jp/e?p=c3NfZXZfAQAxulLxSlU8WM1Mb126qej-wgJ9j6Wc3GZAn8BQuq4zNjwEtEnxXeYdprwPkThwwzXDNC7YYlSIB8edW_MpXmdMTq_lxnkRxtwznNUxAiova_oIhniw_4Gc1SFcPP-xDkWRE8-J5QRJnHu5OPtwmMuvdXgt9_l9jjH5-iCESz_-sysN512tDGaq37FNcf-6Oubxq76sP1-1PhDlAsymywvPqfPHwiDOton0fB4ZLeOBk085OmJmSOmW29Dbt7AWxuK-vidKkJ9YTOh-K9Dal3Q3iZGaIpDJxZ6ocko0G4Z2rA-2YB0EZsbkoaZ9Zz8dmBvUkrqRELP45Ot-3LequQMTvsCqPh_a2aj2ChQZYHyd79BLsPI_mCoRDmIchXqPJ39hHayAWUQKXw",
+      "rd": "https://ev.tpocdm.de/ev/?id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&ev=rd&rd=https://e.s4p.jp/e?p=c3NfZXZfAQAxulLxSlU8WM1Mb126qej-wgJ9j6Wc3GZAn8BQuq4zNjwEtEnxXeYdprwPkThwwzXDNC7YYlSIB8edW_MpXmdMTq_lxnkRxtwznNUxAiova_oIhniw_4Gc1SFcPP-xDkWRE8-J5QRJnHu5OPtwmMuvdXgt9_l9jjH5-iCESz_-sysN512tDGaq37FNcf-6Oubxq76sP1-1PhDlAsymywvPqfPHwiDOton0fB4ZLeOBk085OmJmSOmW29Dbt7AWxuK-vidKkJ9YTOh-K9Dal3Q3iZGaIpDJxZ6ocko0G4Z2rA-2YB0EZsbkoaZ9Zz8dmBvUkrqRELP45Ot-3LequQMTvsCqPh_a2aj2ChQZYHyd79BLsPI_mCoRDmIchXqPJ39hHayAWUQKXw",
       "cl": [
         {
-          "url": "https://ev.tpocdm.de/v1/ev/?id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&ev=cl",
+          "url": "https://ev.tpocdm.de/ev/?id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&ev=cl",
           "type": 3,
           "seq": 0
         }
@@ -131,7 +131,7 @@ bannerオブジェクトの項目は下記の通り対応しています。
     },
     "viewables": [
       {
-        "url": "https://ev.tpocdm.de/v1/ev/?ev=view&id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&tpoid=mnopqrs:req_3:DS-E:1.4:DU-C_item3:DU-C_item_version3::DU-C:8.5:11873554",
+        "url": "https://ev.tpocdm.de/ev/?ev=view&id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&tpoid=mnopqrs:req_3:DS-E:1.4:DU-C_item3:DU-C_item_version3::DU-C:8.5:11873554",
         "type": 2,
         "seq": 0
       }
@@ -157,7 +157,7 @@ bannerオブジェクトの項目は下記の通り対応しています。
 インプレッション（= コンテンツの描画）の計測については、`tracking.imp.url` の URL に対して GET リクエストを実行してください。その際、Cookie の送信を有効にしてください（XML HTTP Request の場合: xhr.withCredentials = true）。
 
 ```sh
-curl "https://ev.tpocdm.de/v1/ev/?ev=imp&id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&tpoid=mnopqrs:req_3:DS-E:1.4:DU-C_item3:DU-C_item_version3::DU-C:8.5:11873554"
+curl "https://ev.tpocdm.de/ev/?ev=imp&id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&tpoid=mnopqrs:req_3:DS-E:1.4:DU-C_item3:DU-C_item_version3::DU-C:8.5:11873554"
 ```
 
 #### クリックの計測
@@ -166,7 +166,7 @@ curl "https://ev.tpocdm.de/v1/ev/?ev=imp&id=bqv4hdha9qci2ebul6b0&di=di08-4&org=t
 
 ```html
 <a
-  href="https://ev.tpocdm.de/v1/ev/?id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&ev=rd&rd=https://e.s4p.jp/e?p=c3NfZXZfAQAxulLxSlU8WM1Mb126qej-wgJ9j6Wc3GZAn8BQuq4zNjwEtEnxXeYdprwPkThwwzXDNC7YYlSIB8edW_MpXmdMTq_lxnkRxtwznNUxAiova_oIhniw_4Gc1SFcPP-xDkWRE8-J5QRJnHu5OPtwmMuvdXgt9_l9jjH5-iCESz_-sysN512tDGaq37FNcf-6Oubxq76sP1-1PhDlAsymywvPqfPHwiDOton0fB4ZLeOBk085OmJmSOmW29Dbt7AWxuK-vidKkJ9YTOh-K9Dal3Q3iZGaIpDJxZ6ocko0G4Z2rA-2YB0EZsbkoaZ9Zz8dmBvUkrqRELP45Ot-3LequQMTvsCqPh_a2aj2ChQZYHyd79BLsPI_mCoRDmIchXqPJ39hHayAWUQKXw"
+  href="https://ev.tpocdm.de/ev/?id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&ev=rd&rd=https://e.s4p.jp/e?p=c3NfZXZfAQAxulLxSlU8WM1Mb126qej-wgJ9j6Wc3GZAn8BQuq4zNjwEtEnxXeYdprwPkThwwzXDNC7YYlSIB8edW_MpXmdMTq_lxnkRxtwznNUxAiova_oIhniw_4Gc1SFcPP-xDkWRE8-J5QRJnHu5OPtwmMuvdXgt9_l9jjH5-iCESz_-sysN512tDGaq37FNcf-6Oubxq76sP1-1PhDlAsymywvPqfPHwiDOton0fB4ZLeOBk085OmJmSOmW29Dbt7AWxuK-vidKkJ9YTOh-K9Dal3Q3iZGaIpDJxZ6ocko0G4Z2rA-2YB0EZsbkoaZ9Zz8dmBvUkrqRELP45Ot-3LequQMTvsCqPh_a2aj2ChQZYHyd79BLsPI_mCoRDmIchXqPJ39hHayAWUQKXw"
   >商品ページへ</a
 >
 ```
@@ -174,7 +174,7 @@ curl "https://ev.tpocdm.de/v1/ev/?ev=imp&id=bqv4hdha9qci2ebul6b0&di=di08-4&org=t
 リダイレクトが許可されないアプリ内での実装などにおいては、`tracking.click.cl.[].url`の URL に対して GET リクエストを実行してください。この URL は配列として複数返却される可能性がありますので、すべての URL に対して GET リクエストを実行してください。その際、Cookie の送信を有効にしてください（XML HTTP Request の場合: xhr.withCredentials = true）。
 
 ```sh
-curl "https://ev.tpocdm.de/v1/ev/?id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&ev=cl"
+curl "https://ev.tpocdm.de/ev/?id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&ev=cl"
 ```
 
 #### ビューアブルインプレッションの計測
@@ -182,7 +182,7 @@ curl "https://ev.tpocdm.de/v1/ev/?id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&
 ビューアブルインプレッション（= コンテンツの 50%以上が 1 秒以上画面に表示されている状態）の計測については、`tracking.viewable.url` の URL に対して GET リクエストを実行してください。その際、Cookie の送信を有効にしてください（XML HTTP Request の場合: xhr.withCredentials = true）。
 
 ```sh
-curl "https://ev.tpocdm.de/v1/ev/?ev=imp&id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&tpoid=mnopqrs:req_3:DS-E:1.4:DU-C_item3:DU-C_item_version3::DU-C:8.5:11873554"
+curl "https://ev.tpocdm.de/ev/?ev=imp&id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&tpoid=mnopqrs:req_3:DS-E:1.4:DU-C_item3:DU-C_item_version3::DU-C:8.5:11873554"
 ```
 
 WEB サイトにおけるビューアブルインプレッションの検知については、専用の Javascript SDK をご利用頂けます。
@@ -198,7 +198,7 @@ Javascript SDK のドキュメントはこちら →[[SOViewability]]
   soViewabilityParams.push({
     el: document.getElementById("adarea"), // viweable判定対象のElement optional
     inviewUrl:
-      "https://ev.tpocdm.de/v1/ev/?ev=imp&id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&tpoid=mnopqrs:req_3:DS-E:1.4:DU-C_item3:DU-C_item_version3::DU-C:8.5:11873554",
+      "https://ev.tpocdm.de/ev/?ev=imp&id=bqv4hdha9qci2ebul6b0&di=di08-4&org=testOrg&tpoid=mnopqrs:req_3:DS-E:1.4:DU-C_item3:DU-C_item_version3::DU-C:8.5:11873554",
   });
 </script>
 <script src="https://i.socdm.com/sdk/js/soviewability.min.js" />
