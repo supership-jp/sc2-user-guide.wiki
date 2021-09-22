@@ -26,6 +26,9 @@ SC2 Display Manager APIで利用する共通のパラメータは下記のとお
 |org|Yes|wowma|
 |ad_type|Yes|広告タイプ（固定値: ad_type=banner）|
 |mid|Yes|ユーザー識別子(ex: mid=0123456789)|
+|include_category||配信対象のカテゴリーID(ex: 1,2,5,7,10)|
+|exclude_category||配信除外のカテゴリーID(ex: 1,2,5,7,10)|
+|boost_category||配信優先対象のカテゴリーID(ex: 1,2,5,7,10)|
 |ref:|-|付与したいパラメーターを指定(ex: ref:aaaa=1)|
 
 ※ref:のパラメーターの記載を7/27に追加
