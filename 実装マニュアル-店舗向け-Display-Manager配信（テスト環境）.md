@@ -15,7 +15,7 @@
 
 ## SC2 Display Manager の利用方法
 ### 基本的な流れ
-SC2 Display Manager APIで利用する共通のパラメータは下記のとおりです。
+SC2 Display Manager API(店舗向け)で利用する共通のパラメータは下記のとおりです。
 最小限のパラメータで API を呼び出すと、ダッシュボードで設定された内容に沿ったレスポンスが返却されます。<br>
 `※広告枠を特定するために使う、display_idは管理画面(配信ユニット)で設定できます。`
 
@@ -26,16 +26,17 @@ SC2 Display Manager APIで利用する共通のパラメータは下記のとお
 |org|Yes|wowma|
 |ad_type|Yes|広告タイプ（固定値: ad_type=banner）|
 |mid|Yes|ユーザー識別子(ex: mid=0123456789)|
-|include_category||配信対象のカテゴリーID(ex: 1,2,5,7,10)|
-|exclude_category||配信除外のカテゴリーID(ex: 1,2,5,7,10)|
-|boost_category||配信優先対象のカテゴリーID(ex: 1,2,5,7,10)|
+|include_category|-|配信対象のカテゴリーID(ex: 1,2,5,7,10)|
+|exclude_category|-|配信除外のカテゴリーID(ex: 1,2,5,7,10)|
+|boost_category|-|配信優先対象のカテゴリーID(ex: 1,2,5,7,10)|
 |ref:|-|付与したいパラメーターを指定(ex: ref:aaaa=1)|
 
+※include_category、exclude_categoryはどちらかのみしか指定できません
 ※ref:のパラメーターの記載を7/27に追加
 
 リクエスト例:
 ```
-curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=wowma&pl=1&ad_type=banner&mid=0123456789&ref:aaaa=1"
+curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=wowma&pl=1&ad_type=banner&mid=0123456789&include_category=1,2,5&boost_category=2&ref:aaaa=1"
 ```
 
 レスポンス例:
