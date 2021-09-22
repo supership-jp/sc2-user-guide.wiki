@@ -13,7 +13,7 @@
 | di   | 別途用意                      |
 | org  | wowma                         |
 
-## SC2 Display Manager の利用方法
+## SC2 Display Manager(店舗向け) の利用方法
 ### 基本的な流れ
 SC2 Display Manager API(店舗向け)で利用する共通のパラメータは下記のとおりです。
 最小限のパラメータで API を呼び出すと、ダッシュボードで設定された内容に沿ったレスポンスが返却されます。<br>
