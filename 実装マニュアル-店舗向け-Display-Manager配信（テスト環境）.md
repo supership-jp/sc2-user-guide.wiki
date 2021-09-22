@@ -49,7 +49,7 @@ curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=wowma&pl=1&ad_type=ban
    "list": [
       {
          "backend": "Dmserver",
-         "backend_id": "sc2-dm-stg",
+         "backend_id": "sc2-adm-stg",
          "raw": null,
          "banner": {
             "id": "272913191",
