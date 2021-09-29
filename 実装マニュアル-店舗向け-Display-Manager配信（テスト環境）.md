@@ -33,10 +33,11 @@ SC2 Display Manager API(店舗向け)で利用する共通のパラメータは�
 
 ※include_category_id、exclude_category_idはどちらかのみしか指定できません
 ※ref:のパラメーターの記載を7/27に追加
+※カテゴリーリクエストにはプレフィックスを付与すること(参考: https://docs.tpocdm.de/adserver/index.html)
 
 リクエスト例:
 ```
-curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=wowma&pl=1&ad_type=banner&mid=0123456789&include_category_id=1,2,5&boost_category_id=2&ref:aaaa=1"
+curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=wowma&pl=1&ad_type=banner&mid=0123456789&dm.include_category_id=1,2,5&dm.boost_category_id=2&ref:aaaa=1"
 ```
 
 レスポンス例:
