@@ -35,7 +35,7 @@ SC2 Display Manager API(店舗向け)で利用する共通のパラメータは�
 
 ※ref:のパラメーターの記載を7/27に追加
 
-※カテゴリーリクエストにはプレフィックスを付与すること(参考: https://docs.tpocdm.de/adserver/index.html)
+※カテゴリーリクエストには`dm`プレフィックスを付与すること(参考: https://docs.tpocdm.de/adserver/index.html)
 
 リクエスト例:
 ```
