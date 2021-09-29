@@ -32,9 +32,7 @@ SC2 Display Manager API(店舗向け)で利用する共通のパラメータは�
 |ref:|-|付与したいパラメーターを指定(ex: ref:aaaa=1)|
 
 ※include_category_id、exclude_category_idはどちらかのみしか指定できません
-
 ※ref:のパラメーターの記載を7/27に追加
-
 ※カテゴリーリクエストにはプレフィックスを付与すること(参考: https://docs.tpocdm.de/adserver/index.html)
 
 リクエスト例:
