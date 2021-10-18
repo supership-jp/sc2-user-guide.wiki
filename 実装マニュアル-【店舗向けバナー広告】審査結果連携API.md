@@ -15,7 +15,7 @@ Authorization:$2b$10$4RPUtG4XiJizG3PzeIPF3.82BHs9561sUk53BQif.UPZVjBthnTEi
 
 curlの例
 ```shell
-curl -X POST -H "Content-Type: application/json" -H "Authorization:$2b$10$4RPUtG4XiJizG3PzeIPF3.82BHs9561sUk53BQif.UPZVjBthnTEi" -d '{"shop_id":"100","id":12345,"status":1}' https://wowma.adm.tpocdm.com/order-api/v1/creative/examination
+curl -X POST -H "Content-Type: application/json" -H "Authorization : $2b$10$4RPUtG4XiJizG3PzeIPF3.82BHs9561sUk53BQif.UPZVjBthnTEi" -d '{"shop_id":"100","id":12345,"status":1}' https://wowma.adm.tpocdm.com/order-api/v1/creative/examination
 ```
 
 ### トークンの仕様
