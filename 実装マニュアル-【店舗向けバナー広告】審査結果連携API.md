@@ -10,12 +10,20 @@ APIを利用するには認証が必要です。
 発行された認証トークンをAuthorizationヘッダに以下の形式で付与してください。
 
 ```
-Authorization:$2b$10$4RPUtG4XiJizG3PzeIPF3.82BHs9561sUk53BQif.UPZVjBthnTEi        
+Authorization:token $2b$10$4RPUtG4XiJizG3PzeIPF3.82BHs9561sUk53BQif.UPZVjBthnTEi        
 ```
 
 curlの例
 ```shell
-curl -X POST -H "Content-Type: application/json" -H "Authorization: $2b$10$4RPUtG4XiJizG3PzeIPF3.82BHs9561sUk53BQif.UPZVjBthnTEi" -d '{"shop_id":"100","id":12345,"status":1}' https://wowma.adm.tpocdm.com/order-api/v1/creative/examination
+curl -L -X POST 'https://dm.tpocdm.de/order-api/v1/creative/examination' \
+-H 'accept: application/json' \
+-H 'Authorization: token $2b$10$4RPUtG4XiJizG3PzeIPF3.82BHs9561sUk53BQif.UPZVjBthnTEi' \
+-H 'Content-Type: application/json' \
+-d '{
+  "id": 764,
+  "shop_id": "2200719",
+  "status": 1
+}'
 ```
 
 ### トークンの仕様
