@@ -37,6 +37,13 @@ SC2 Display Manager API(店舗向け)で利用する共通のパラメータは�
 
 ※カテゴリーリクエストには`sc2dm.`プレフィックスを付与すること(参考: https://docs.tpocdm.de/adserver/index.html)
 
+また、店舗バナーを管理画面上で設定する際には、下記の値の設定が必須となります。<br>
+こちらは、￥SC2 API Connect の配信ユニット設定でのみ設定すべきパラメータとなります。
+
+| 設定項目名   |  入力値                                      |
+| -------------- |  ----------------------------------------- |
+| service |  default
+
 リクエスト例:
 ```
 curl -i "https://api.tpocdm.de/ad-api/?di=di08-4&pl=2&org=wowma&pl=1&ad_type=banner&mid=0123456789&sc2dm.include_category_id=1,2,5&dm.boost_category_id=2&ref:aaaa=1"
