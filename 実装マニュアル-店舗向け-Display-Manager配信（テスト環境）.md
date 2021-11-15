@@ -26,12 +26,12 @@ SC2 Display Manager API(店舗向け)で利用する共通のパラメータは�
 |org|Yes|wowma|
 |ad_type|Yes|広告タイプ（固定値: ad_type=banner）|
 |mid|Yes|ユーザー識別子(ex: mid=0123456789)|
-|include_category_id|-|配信対象のカテゴリーID(ex: 1,2,5,7,10)|
-|exclude_category_id|-|配信除外のカテゴリーID(ex: 1,2,5,7,10)|
-|boost_category_id|-|配信優先対象のカテゴリーID(ex: 1,2,5,7,10)|
+|sc2dm.include_category_id|-|配信対象のカテゴリーID(ex: 1,2,5,7,10)|
+|sc2dm.exclude_category_id|-|配信除外のカテゴリーID(ex: 1,2,5,7,10)|
+|sc2dm.boost_category_id|-|配信優先対象のカテゴリーID(ex: 1,2,5,7,10)|
 |ref:|-|付与したいパラメーターを指定(ex: ref:aaaa=1)|
 
-※include_category_id、exclude_category_idはどちらかのみしか指定できません
+※sc2dm.include_category_id、sc2dm.exclude_category_idはどちらかのみしか指定できません
 
 ※ref:のパラメーターの記載を7/27に追加
 
