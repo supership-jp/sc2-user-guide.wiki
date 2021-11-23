@@ -148,4 +148,13 @@ time	id	ev	org	items	params
         1. 同一店舗でのclickが記録されていること
     1. 正当なコンバージョンの場合
         1. CV / 経由流通ログを記録する
-![](https://drive.google.com/file/d/1_5Rf5MBlmJ8brAbUYohvtllu8-li_JMh/view?usp=sharing)
+
+![](https://user-images.githubusercontent.com/84363863/142968262-4927f765-3db3-4d76-b7c1-89bc9543024f.png)
+
+### CV/経由流通の重複判定
+- 目的：意図しない重複カウント (botやいたずらを含む) を排除する仕組み
+- 課題：コンバージョンの正当性判定が通るURLが分かれば同じURLを何度でも叩けてしまう
+    - conversion_id (mid + advertiser_id) に紐づくclickがないと正当なコンバージョンと判定されないため問題は起こりづらいが、clickのように一定期間内の同一パラメータでの重複を弾く仕組みが現状ないため
+- 対策：clickと同様に一定期間内の重複を防ぐ仕組みを導入する
+    - 同一 conversion_id で一定期間内にきたCV/経由流通は重複とみなす
+    - `一定時間=1分` と定義する (clickと同様の時間設定)
