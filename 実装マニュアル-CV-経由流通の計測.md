@@ -87,7 +87,7 @@ POST https://ev.tpocdm.de/v1/cv?cv_type=bought&org=2&service=default
 | id | リクエストID (SC2-APIで採番された一意なID) | string | ○ | |
 | log_id | evserverで採番された一意なID | string | ○ | |
 | ev | ログ種別 | string| ○ | `ev`固定 |
-| org | 組織ID | string | ○ | auclは`org=2` |
+| org | 組織ID | string | ○ |  |
 | params | 未定義パラメータ格納変数 | map<string, string> | ○ | |
 | params.backend | バックエンド識別子 | string | ○ | `sc2adm`固定 |
 | params.service | サービス識別子 | string | ○ | ex. `default` |
@@ -114,7 +114,7 @@ time	id	ev	org	items	params
 | id | リクエストID (SC2-APIで採番された一意なID) | string | ○ | |
 | log_id | evserverで採番された一意なID | string | ○ | |
 | ev | ログ種別 | string| ○ | `ev`固定 |
-| org | 組織ID | string | ○ | auclは`org=2` |
+| org | 組織ID | string | ○ |  |
 | params | 未定義パラメータ格納変数 | map<string, string> | ○ | |
 | params.backend | バックエンド識別子 | string | ○ | `sc2adm`固定 |
 | params.service | サービス識別子 | string | ○ | ex. `default` |
