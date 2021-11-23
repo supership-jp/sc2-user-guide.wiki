@@ -31,6 +31,49 @@ Request Body Schema:
 | service  | default |
 
 ### Bodyパラメータ
-| 項目 | 型 | 必須                            |
-| ---- | ----　| ----------------------------- |
-| backend | string | ○ |
+| 項目 | 説明 | 型 | 必須 | 備考 |
+|----|----|----|----|----|
+| backend | バックエンド識別子 | string | ○ | `sc2adm` 固定 |
+| mid | ユーザーID (メディアで発行されたユーザ識別子) | string | ○ | ex. `2210871` |
+| advertiser_id |  CV対象の広告主ID | string | ○ | ex. `2198456` |
+| items | 商品情報の配列 | array | - | - |
+| items.id | CV対象の商品ID | string | - | ex. `14071976` |
+| items.price | 商品の単価 | int | ○ | - |
+| items.quantity | 商品の個数 | int | ○ | - |
+
+### Request Sample
+```
+POST https://ev.tpocdm.de/v1/cv?cv_type=bought&org=1&service=default
+```
+
+```json
+{
+  "backend": "sc2adm",
+  "mid": "2210871",
+  "advertiser_id": "2198456",
+  "items": [
+    {
+      "id": "12345",
+      "price": 120,
+      "quantity": 3
+    },
+    {
+      "id": "54321",
+      "price": 100,
+      "quantity": 2
+    }
+  ]
+}
+```
+
+### Response
+
+| Response Code | Status |
+| ------------- | ------------- |
+| 200           | OK       |
+| 400           | Bad Request |
+| 401           | Unauthorized |
+| 404           | Not Found |
+| 500           | Internal Server Error |
+
+一般的なHTTPステータスコードに準拠します。([参考](https://developer.mozilla.org/ja/docs/Web/HTTP/Status))
