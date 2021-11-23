@@ -11,7 +11,7 @@ evserverで計測するCV/経由流通向けの機能改修について記載す
 
 プロトコルは`https`
 
-## リクエストパラメータ
+## 計測API仕様
 2021/11/22時点
 
 ### 基礎仕様
@@ -77,3 +77,75 @@ POST https://ev.tpocdm.de/v1/cv?cv_type=bought&org=1&service=default
 | 500           | Internal Server Error |
 
 一般的なHTTPステータスコードに準拠します。([参考](https://developer.mozilla.org/ja/docs/Web/HTTP/Status))
+
+## ログフォーマット仕様
+### コンバージョンログ
+ファイル名: `cv.log`
+| 項目 | 説明 | 型 | 必須 | 備考 |
+|----|----|----|----|----|
+| time | Unix Timestamp (秒) | int| ○ |  |
+| id | リクエストID (SC2-APIで採番された一意なID) | string | ○ | |
+| log_id | evserverで採番された一意なID | string | ○ | |
+| ev | ログ種別 | string| ○ | `ev`固定 |
+| org | 組織ID | string | ○ |  |
+| params | 未定義パラメータ格納変数 | map<string, string> | ○ | |
+| params.backend | バックエンド識別子 | string | ○ | `sc2adm`固定 |
+| params.service | サービス識別子 | string | ○ | ex. `default` |
+| params.cv_type | コンバージョン種別 | string | ○ | `bought`固定 |
+| params.mid | ユーザID (メディアで発行されたユーザ識別子) | string | ○ | ex. `2210871` |
+| params.ua | ユーザエージェント (Request-Headerの値を設定) | string | ○ |  |
+| params.advertiser_id | CV対象の広告主ID | string | ○ | ex. `2198456` |
+| items |  商品情報の配列| array | ○ |  |
+| items.id | CV対象の商品ID | string| - | ex. `14071976` |
+| items.price |  商品の単価| int | - |  |
+| items.quantity | 商品の個数 | int | - |  |
+
+サンプルログ：
+```
+time	id	ev	org	items	params
+1635748477	xxx	cv	2	[{"id": "12345", "price": 100, "quantity": 3}, {"id": "54321", "price": 120, "quantity": 1}]	{"ua":"curl/7.64.1", "mid":"mid", "service":"default", "cv_type":"bought", "advertiser_id":"39776242", "backend":"sc2adm"}
+```
+
+### 経由流通ログ
+ファイル名: `distribution.log`
+| 項目 | 説明 | 型 | 必須 | 備考 |
+|----|----|----|----|----|
+| time | Unix Timestamp (秒) | int| ○ |  |
+| id | リクエストID (SC2-APIで採番された一意なID) | string | ○ | |
+| log_id | evserverで採番された一意なID | string | ○ | |
+| ev | ログ種別 | string| ○ | `ev`固定 |
+| org | 組織ID | string | ○ |  |
+| params | 未定義パラメータ格納変数 | map<string, string> | ○ | |
+| params.backend | バックエンド識別子 | string | ○ | `sc2adm`固定 |
+| params.service | サービス識別子 | string | ○ | ex. `default` |
+| params.cv_type | コンバージョン種別 | string | ○ | `bought`固定 |
+| params.mid | ユーザID (メディアで発行されたユーザ識別子) | string | ○ | ex. `2210871` |
+| params.ua | ユーザエージェント (Request-Headerの値を設定) | string | ○ |  |
+| params.advertiser_id | CV対象の広告主ID | string | ○ | ex. `2198456` |
+| items |  商品情報の配列| array | ○ |  |
+| items.id | CV対象の商品ID | string| - | ex. `14071976` |
+| items.price |  商品の単価| int | - |  |
+| items.quantity | 商品の個数 | int | - |  |
+
+サンプルログ：
+```
+time	id	ev	org	items	params
+1635748477	xxx	distribution	2	[{"id": "12345", "price": 100, "quantity": 3}, {"id": "54321", "price": 120, "quantity": 1}]	{"ua":"curl/7.64.1", "mid":"mid", "service":"default", "cv_type":"bought", "advertiser_id":"39776242", "backend":"sc2adm"}
+```
+
+## 仕様概説
+### 処理内容
+1. ユーザが広告を閲覧する (ev: view)
+1. ユーザが広告をクリックする (ev: cl or rd)
+1. evserver上でクリックをDynamoDBに記録する
+    1. click正当性判定で有効な場合のみ記録する (viewが保証される)
+    1. clickの保持期間は7日間
+1. ユーザがLPへ遷移する
+1. ユーザが広告と同一店舗で商品を購入する
+1. 購入時にevserverにリクエストを行う (ev: cv)
+1. evserver上でコンバージョンの正当性判定を行う
+    1. 判定条件
+        1. 同一店舗でのclickが記録されていること
+    1. 正当なコンバージョンの場合
+        1. CV / 経由流通ログを記録する
+![](https://drive.google.com/file/d/1_5Rf5MBlmJ8brAbUYohvtllu8-li_JMh/view?usp=sharing)
