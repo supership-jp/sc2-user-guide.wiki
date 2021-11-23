@@ -11,7 +11,7 @@ evserverで計測するCV/経由流通向けの機能改修について記載す
 
 | 項目 | 値                            |
 | ---- | ----------------------------- |
-| URL  | https://ev.tpocdm.de/v1/cv?/ |
+| URL  | https://ev.tpocdm.de/v1/cv? |
 | cv_type  | bought |
 | org  | 2 |
 | service  | default |
