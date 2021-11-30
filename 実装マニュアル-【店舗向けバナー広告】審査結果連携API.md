@@ -16,7 +16,7 @@ Authorization:token $2b$10$4RPUtG4XiJizG3PzeIPF3.82BHs9561sUk53BQif.UPZVjBthnTEi
 
 #### 本番環境トークン
 ```
-$2b$10$4MpNOS1g8n65.YuicEQjk.hKI8C6hqxDfBiIwMxyufhtP2jdUlgmW
+Authorization:token $2b$10$4MpNOS1g8n65.YuicEQjk.hKI8C6hqxDfBiIwMxyufhtP2jdUlgmW
 ```
 
 curlの例
