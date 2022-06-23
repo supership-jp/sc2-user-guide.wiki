@@ -238,3 +238,16 @@ Javascript SDK のドキュメントはこちら →[[SOViewability]]
 </script>
 <script src="https://i.socdm.com/sdk/js/soviewability.min.js" />
 ```
+
+
+
+status code | status | 結果 | 説明
+-- | -- | -- | --
+200 | success | 正常 | 距離順クーポンのリストがレスポンスされる
+204 | no ad | 正常 | No Ad (広告レスポンスが0件)
+400 | error | 異常 | Bad request
+408 | error | 異常 | Request Timeout
+500 | error | 異常 | Internal Server Error
+503 | error | 異常 | Server Unavailable
+
+　
