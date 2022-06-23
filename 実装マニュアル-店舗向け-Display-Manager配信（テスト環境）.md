@@ -240,7 +240,7 @@ Javascript SDK のドキュメントはこちら →[[SOViewability]]
 ```
 
 
-
+### ステータスコード
 status code | status | 結果 | 説明
 -- | -- | -- | --
 200 | success | 正常 | 距離順クーポンのリストがレスポンスされる
